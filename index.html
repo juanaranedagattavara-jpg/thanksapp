@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="pragma" content="no-cache" />
+<meta http-equiv="expires" content="0" />
+<meta name="build" content="v0.4-2026-06-10" />
+<title>28 · Práctica diaria de gratitud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   28 · 28 Days of Daily Gratitude Practice · Web App
+   ============================================================ */
+
+:root {
+  --bg-0: #08090c;
+  --bg-1: #0e1014;
+  --bg-2: #15181f;
+  --violet: #3a4555;
+  --violet-soft: #6b7787;
+  --gold: #c89a6a;
+  --gold-soft: #e4c7a0;
+  --rose: #c97a7a;
+  --ink: #e8e6e1;
+  --ink-soft: #a8a59d;
+  --ink-mute: #6e6c65;
+  --card: rgba(255,255,255,0.025);
+  --card-strong: rgba(255,255,255,0.05);
+  --border: rgba(232,230,225,0.08);
+  --border-strong: rgba(200,154,106,0.28);
+  --shadow: 0 20px 60px -20px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.02);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', -apple-system, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--bg-0);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Subtle dark background ──────────────────────────────── */
+.bg-stage {
+  position: fixed; inset: 0; z-index: -2;
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(58,69,85,0.18), transparent 50%),
+    radial-gradient(ellipse at 0% 100%, rgba(200,154,106,0.05), transparent 50%),
+    linear-gradient(180deg, var(--bg-0), #050608);
+}
+.bg-stage::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.5;
+}
+
+/* Soft drift particles — minimal */
+.sparkles { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.sparkle {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: rgba(232,230,225,0.4);
+  border-radius: 50%;
+  animation: float linear infinite;
+  opacity: 0;
+}
+@keyframes float {
+  0%   { transform: translateY(100vh); opacity: 0; }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* ── Layout ───────────────────────────────────────────────── */
+.app { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+.app.no-sidebar { grid-template-columns: 1fr; }
+
+/* Sidebar */
+.sidebar {
+  background: linear-gradient(180deg, rgba(10,4,24,0.7), rgba(21,8,40,0.5));
+  border-right: 1px solid var(--border);
+  padding: 28px 18px;
+  position: sticky; top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  backdrop-filter: blur(12px);
+}
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; padding: 0 8px; }
+.brand-mark {
+  width: 42px; height: 42px;
+  background: var(--bg-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  position: relative;
+}
+.brand-mark::after {
+  content: '28';
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+}
+.brand-text { line-height: 1.1; }
+.brand-title { font-family: var(--serif); font-size: 22px; letter-spacing: 1px; }
+.brand-sub { font-size: 10.5px; color: var(--ink-mute); letter-spacing: 2px; text-transform: uppercase; }
+
+.nav { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+}
+.nav-item:hover { background: var(--card); color: var(--ink); }
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(107,59,207,0.35), rgba(245,199,106,0.12));
+  color: var(--ink);
+  border-color: var(--border);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+.nav-icon { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.9; }
+
+.sidebar-stat {
+  margin-top: auto;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  text-align: center;
+}
+.sidebar-stat-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-mute); }
+.sidebar-stat-value { font-family: var(--serif); font-size: 36px; color: var(--gold); line-height: 1; margin: 6px 0 4px; }
+.sidebar-stat-sub { font-size: 12px; color: var(--ink-soft); }
+
+/* Main content */
+.main { padding: 40px 56px 80px; max-width: 1100px; width: 100%; margin: 0 auto; }
+.view { display: none; animation: viewIn 0.45s ease; }
+.view.active { display: block; }
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-head { margin-bottom: 32px; }
+.page-eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.page-title { font-family: var(--serif); font-size: 44px; font-weight: 500; line-height: 1.1; letter-spacing: 0.5px; }
+.page-sub { color: var(--ink-soft); font-size: 15px; margin-top: 10px; max-width: 640px; }
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+.card.glow {
+  background: linear-gradient(135deg, rgba(107,59,207,0.18), rgba(245,199,106,0.06));
+  border-color: var(--border-strong);
+}
+.card-head { margin-bottom: 16px; }
+.card-eyebrow { font-size: 10.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.card-title { font-family: var(--serif); font-size: 28px; line-height: 1.15; }
+.card-title.lg { font-size: 36px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-family: var(--sans);
+  font-size: 14px; font-weight: 500;
+  cursor: pointer; border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  transition: all 0.18s ease;
+}
+.btn:hover { background: var(--card-strong); transform: translateY(-1px); }
+.btn.primary {
+  background: linear-gradient(135deg, var(--gold), #d9a945);
+  color: #1a0e2e;
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 8px 24px -6px rgba(245,199,106,0.45);
+}
+.btn.primary:hover { box-shadow: 0 12px 30px -6px rgba(245,199,106,0.6); }
+.btn.ghost { background: transparent; }
+.btn.sm { padding: 8px 16px; font-size: 12.5px; }
+.btn.danger { color: var(--rose); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* Inputs */
+.field { margin-bottom: 18px; }
+.label { display: block; font-size: 12.5px; color: var(--ink-soft); margin-bottom: 8px; letter-spacing: 0.3px; }
+.input, .textarea, .select {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.input:focus, .textarea:focus, .select:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(255,255,255,0.06);
+}
+.textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+
+/* Pills */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  border-radius: 100px;
+  background: rgba(107,59,207,0.18);
+  color: var(--violet-soft);
+  border: 1px solid rgba(155,123,224,0.25);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+.pill.gold { background: rgba(245,199,106,0.12); color: var(--gold); border-color: rgba(245,199,106,0.3); }
+.pill.done { background: rgba(124,222,156,0.12); color: #7cde9c; border-color: rgba(124,222,156,0.3); }
+.pill.muted { background: rgba(255,255,255,0.04); color: var(--ink-mute); border-color: rgba(255,255,255,0.06); }
+
+/* Grids */
+.grid { display: grid; gap: 20px; }
+.grid.cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.grid.cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.grid.cols-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+
+/* ── Onboarding ────────────────────────────────────────────── */
+.onb-wrap { display: grid; place-items: center; min-height: 100vh; padding: 40px 24px; }
+.onb-card {
+  width: 100%; max-width: 720px;
+  background: linear-gradient(160deg, rgba(31,13,58,0.92), rgba(10,4,24,0.95));
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  padding: 56px 56px 44px;
+  box-shadow: 0 30px 100px -20px rgba(0,0,0,0.7);
+  position: relative;
+  overflow: hidden;
+}
+.onb-card::before {
+  content: ''; position: absolute; inset: -1px;
+  background: linear-gradient(135deg, transparent 40%, rgba(245,199,106,0.18), transparent 60%);
+  border-radius: 24px;
+  pointer-events: none;
+}
+.onb-progress { display: flex; gap: 6px; margin-bottom: 32px; }
+.onb-dot { flex: 1; height: 4px; background: rgba(255,255,255,0.08); border-radius: 4px; transition: background 0.3s; }
+.onb-dot.active { background: linear-gradient(90deg, var(--gold), var(--gold-soft)); }
+
+.onb-step { display: none; }
+.onb-step.active { display: block; }
+
+.onb-title { font-family: var(--serif); font-size: 40px; line-height: 1.1; margin-bottom: 12px; }
+.onb-text { color: var(--ink-soft); font-size: 15.5px; line-height: 1.6; margin-bottom: 28px; }
+
+.category-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+.category-card {
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.category-card h4 {
+  font-family: var(--serif); font-size: 19px; margin-bottom: 4px;
+  display: flex; align-items: center; gap: 8px;
+}
+.category-card p { color: var(--ink-mute); font-size: 12.5px; margin-bottom: 10px; }
+.category-card .input { font-size: 13.5px; padding: 9px 12px; }
+
+.onb-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 36px; }
+
+/* ── Dashboard ─────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  padding: 44px 44px 40px;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at top right, rgba(245,199,106,0.18), transparent 60%),
+    linear-gradient(135deg, rgba(107,59,207,0.4), rgba(31,13,58,0.7));
+  border: 1px solid var(--border-strong);
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+.hero::before {
+  content: '✦'; position: absolute; top: 20px; right: 30px;
+  font-size: 80px; color: rgba(245,199,106,0.06);
+}
+.hero-eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.hero-title { font-family: var(--serif); font-size: 42px; line-height: 1.15; margin-bottom: 8px; max-width: 600px; }
+.hero-sub { color: var(--ink-soft); font-size: 15.5px; max-width: 540px; margin-bottom: 24px; }
+
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+.stat {
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.stat-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-mute); }
+.stat-value { font-family: var(--serif); font-size: 34px; color: var(--gold); margin-top: 4px; line-height: 1; }
+.stat-foot { font-size: 12px; color: var(--ink-soft); margin-top: 6px; }
+
+/* Daily Practice */
+.practice-step {
+  display: flex; gap: 16px;
+  padding: 18px 20px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  margin-bottom: 12px;
+  transition: all 0.2s;
+}
+.practice-step:hover { border-color: var(--border); background: rgba(255,255,255,0.04); }
+.practice-step.done { opacity: 0.6; background: rgba(124,222,156,0.05); border-color: rgba(124,222,156,0.2); }
+.practice-step.done .step-text { text-decoration: line-through; }
+.step-num {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--violet), var(--violet-soft));
+  border-radius: 50%;
+  font-weight: 600; font-size: 13px;
+  color: white;
+}
+.step-text { line-height: 1.55; font-size: 14.5px; color: var(--ink); }
+.step-check {
+  flex-shrink: 0;
+  width: 24px; height: 24px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid; place-items: center;
+  transition: all 0.18s;
+}
+.step-check:hover { border-color: var(--gold); }
+.step-check.checked { background: var(--gold); border-color: var(--gold); }
+.step-check.checked::after { content: '✓'; color: #1a0e2e; font-weight: 700; font-size: 13px; }
+
+.gratitude-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.gratitude-item {
+  display: grid; grid-template-columns: 28px 1fr 1fr auto; gap: 12px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  align-items: center;
+}
+.gratitude-num { font-family: var(--serif); color: var(--gold); font-size: 18px; }
+.gratitude-item .input { padding: 8px 10px; font-size: 13.5px; }
+.gratitude-item button {
+  background: transparent; border: none; color: var(--ink-mute); cursor: pointer; font-size: 18px;
+}
+.gratitude-item button:hover { color: var(--rose); }
+
+/* Goals */
+.goal-cat-card { padding: 22px; }
+.goal-cat-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.goal-cat-icon {
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, rgba(107,59,207,0.3), rgba(245,199,106,0.15));
+  border-radius: 50%;
+  font-size: 18px;
+}
+.goal-list { display: flex; flex-direction: column; gap: 8px; }
+.goal-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  font-size: 14px;
+}
+.goal-item input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer; }
+.goal-item.achieved { opacity: 0.5; text-decoration: line-through; background: rgba(124,222,156,0.06); border-color: rgba(124,222,156,0.2); }
+.goal-item-text { flex: 1; color: var(--ink); }
+.goal-item-del { background: none; border: none; color: var(--ink-mute); cursor: pointer; font-size: 16px; }
+.goal-item-del:hover { color: var(--rose); }
+.goal-add { display: flex; gap: 8px; margin-top: 10px; }
+.goal-add input { flex: 1; }
+
+/* Journey calendar */
+.journey {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+.day-cell {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  display: grid; place-items: center;
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--ink-soft);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.day-cell:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.day-cell .d-num { font-family: var(--serif); font-size: 26px; }
+.day-cell .d-title {
+  position: absolute; bottom: 8px; left: 8px; right: 8px;
+  font-family: var(--sans); font-size: 9px; color: var(--ink-mute);
+  text-align: center; line-height: 1.1; letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.day-cell.done {
+  background: linear-gradient(135deg, rgba(124,222,156,0.15), rgba(124,222,156,0.05));
+  border-color: rgba(124,222,156,0.35);
+  color: #7cde9c;
+}
+.day-cell.done::after {
+  content: '✦'; position: absolute; top: 6px; right: 8px; color: #7cde9c; font-size: 12px;
+}
+.day-cell.today {
+  background: linear-gradient(135deg, var(--gold), #d9a945);
+  border-color: var(--gold);
+  color: #1a0e2e;
+  box-shadow: 0 0 24px rgba(245,199,106,0.5);
+}
+.day-cell.today .d-title { color: rgba(26,14,46,0.7); }
+.day-cell.locked { opacity: 0.4; }
+
+/* Journal */
+.journal-entry {
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+.journal-entry-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.journal-date { font-family: var(--serif); font-size: 20px; color: var(--gold); }
+.journal-blessings { list-style: none; }
+.journal-blessings li {
+  padding: 8px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  display: flex; gap: 10px;
+}
+.journal-blessings li::before {
+  content: '✦'; color: var(--gold); flex-shrink: 0;
+}
+
+/* Magic Tools */
+.tool-card {
+  padding: 26px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tool-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+.tool-icon { font-size: 32px; margin-bottom: 12px; }
+.tool-card h3 { font-family: var(--serif); font-size: 22px; margin-bottom: 6px; }
+.tool-card p { color: var(--ink-soft); font-size: 13.5px; line-height: 1.5; }
+
+/* Magic Check */
+.mcheck {
+  background: linear-gradient(135deg, #fef9e8, #f5e8c0);
+  color: #1a0e2e;
+  padding: 32px 40px;
+  border-radius: 18px;
+  font-family: var(--serif);
+  position: relative;
+  box-shadow: 0 24px 60px -16px rgba(0,0,0,0.5);
+  border: 1px solid #d9b870;
+}
+.mcheck::before {
+  content: ''; position: absolute; inset: 8px;
+  border: 1px dashed rgba(26,14,46,0.2);
+  border-radius: 12px;
+  pointer-events: none;
+}
+.mcheck-head {
+  display: flex; justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #6b3bcf;
+  margin-bottom: 18px;
+}
+.mcheck-bank { font-family: var(--serif); font-size: 28px; color: #1a0e2e; }
+.mcheck-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.mcheck-label { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: #6b3bcf; flex-shrink: 0; }
+.mcheck-line {
+  flex: 1; border-bottom: 1.5px dotted #6b3bcf;
+  padding: 4px 8px;
+  font-size: 22px;
+}
+.mcheck-amount {
+  border: 2px solid #6b3bcf;
+  padding: 10px 18px;
+  font-size: 28px;
+  font-weight: 600;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.5);
+}
+.mcheck-foot { display: flex; justify-content: space-between; align-items: end; margin-top: 24px; }
+.mcheck-sig {
+  font-family: 'Cormorant Garamond', cursive;
+  font-style: italic;
+  font-size: 26px;
+  color: #1a0e2e;
+  border-top: 1.5px dotted #6b3bcf;
+  padding-top: 6px;
+  min-width: 220px;
+  text-align: center;
+}
+
+/* Wish list */
+.wish-row {
+  display: grid; grid-template-columns: 36px 1fr auto auto; gap: 12px;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+.wish-num { font-family: var(--serif); color: var(--gold); font-size: 22px; text-align: center; }
+.wish-text { font-size: 14.5px; }
+.wish-progress { display: flex; gap: 4px; }
+.wish-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.1); cursor: pointer; }
+.wish-dot.filled { background: var(--gold); }
+
+/* Toasts */
+.toast-wrap { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 9999; pointer-events: none; }
+.toast {
+  background: linear-gradient(135deg, rgba(245,199,106,0.95), rgba(255,231,168,0.95));
+  color: #1a0e2e;
+  padding: 14px 24px;
+  border-radius: 30px;
+  font-weight: 500;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  margin-top: 10px;
+  animation: toastIn 0.4s ease, toastOut 0.4s ease 2.6s forwards;
+}
+@keyframes toastIn  { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toastOut { to   { opacity: 0; transform: translateY(-10px); } }
+
+/* Modal */
+.modal-back {
+  position: fixed; inset: 0;
+  background: rgba(10,4,24,0.85);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center; justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal-back.show { display: flex; }
+.modal {
+  background: linear-gradient(160deg, var(--bg-2), var(--bg-1));
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 36px;
+  width: 100%; max-width: 560px;
+  box-shadow: 0 30px 100px rgba(0,0,0,0.5);
+  max-height: 88vh; overflow-y: auto;
+}
+.modal-title { font-family: var(--serif); font-size: 28px; margin-bottom: 8px; }
+.modal-sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 22px; }
+
+/* Library */
+.lib-day {
+  padding: 18px 22px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.lib-day:hover { border-color: var(--border-strong); background: var(--card-strong); }
+.lib-day-head { display: flex; align-items: center; gap: 14px; }
+.lib-day-num {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--violet), var(--violet-soft));
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-size: 20px;
+  color: white;
+  flex-shrink: 0;
+}
+.lib-day-title { font-family: var(--serif); font-size: 22px; flex: 1; }
+.lib-day-body { display: none; padding-top: 14px; color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+.lib-day.open .lib-day-body { display: block; }
+.lib-day.open { background: var(--card-strong); }
+
+/* Affirmation banner */
+.affirm {
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--gold-soft);
+  padding: 24px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 32px 0;
+  line-height: 1.4;
+}
+.affirm::before, .affirm::after { content: '✦'; color: var(--gold); margin: 0 14px; font-size: 16px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { position: relative; height: auto; padding: 18px; }
+  .nav { flex-direction: row; flex-wrap: wrap; }
+  .nav-item { padding: 8px 12px; font-size: 13px; }
+  .sidebar-stat { margin-top: 16px; }
+  .main { padding: 24px 20px 60px; }
+  .page-title, .hero-title { font-size: 30px; }
+  .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: repeat(2,1fr); }
+  .onb-card { padding: 32px 24px; }
+  .onb-title { font-size: 28px; }
+  .category-grid { grid-template-columns: 1fr; }
+  .journey { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Print */
+@media print {
+  body * { visibility: hidden; }
+  .mcheck, .mcheck * { visibility: visible; }
+  .mcheck { position: absolute; left: 0; top: 0; width: 100%; }
+}
+
+/* Utility */
+.flex { display: flex; }
+.between { justify-content: space-between; }
+.center { align-items: center; }
+.gap-sm { gap: 10px; }
+.gap-md { gap: 16px; }
+.gap-lg { gap: 24px; }
+.mt-sm { margin-top: 12px; }
+.mt-md { margin-top: 20px; }
+.mt-lg { margin-top: 32px; }
+.mb-sm { margin-bottom: 12px; }
+.mb-md { margin-bottom: 20px; }
+.mb-lg { margin-bottom: 32px; }
+.text-soft { color: var(--ink-soft); }
+.text-mute { color: var(--ink-mute); }
+.text-gold { color: var(--gold); }
+.text-center { text-align: center; }
+.serif { font-family: var(--serif); }
+.small { font-size: 12.5px; }
+</style>
+</head>
+<body>
+
+<div class="bg-stage"></div>
+<div class="sparkles" id="sparkles"></div>
+
+<!-- ── ONBOARDING ─────────────────────────────────────────── -->
+<div id="onboarding" class="onb-wrap" style="display:none">
+  <div class="onb-card">
+    <div class="onb-progress">
+      <div class="onb-dot active" data-step="0"></div>
+      <div class="onb-dot" data-step="1"></div>
+      <div class="onb-dot" data-step="2"></div>
+      <div class="onb-dot" data-step="3"></div>
+    </div>
+
+    <!-- Step 0: Welcome -->
+    <div class="onb-step active" data-step="0">
+      <div style="font-family:var(--serif); font-size:80px; text-align:center; margin-bottom:12px; color:var(--gold); letter-spacing:-2px">28</div>
+      <h1 class="onb-title text-center">Veintiocho días</h1>
+      <p class="onb-text" style="text-align:left">
+        Esto no es una app de manifestación. La gratitud no "atrae" cosas — eso no tiene mecanismo físico conocido.
+        <br><br>
+        Lo que sí hace, con evidencia sólida: <strong style="color:var(--ink)">entrena tu sistema atencional</strong>. Robert Emmons (UC Davis) demostró en estudios controlados que listar 5–10 cosas que agradecés durante 10 semanas produce 25% más bienestar subjetivo, más ejercicio físico y menos consultas médicas.
+        <br><br>
+        El mecanismo real es neurociencia mundana: activa el córtex prefrontal medial y el sistema de recompensa, y reconfigura tu sesgo de detección. Una persona en estado neutral nota 2–3 micro-oportunidades de cada 20 que pasan por su día; una persona entrenada en gratitud nota 5–7. No cambia la realidad — cambia tu tasa de detección y respuesta.
+        <br><br>
+        <span style="color:var(--gold)">En 28 días vas a aprender la práctica, sus mecanismos, y vas a poder medir el efecto en vos.</span>
+      </p>
+      <div class="text-center" style="margin-top:36px">
+        <button class="btn primary" onclick="onbNext()">Empezar <span>→</span></button>
+      </div>
+    </div>
+
+    <!-- Step 1: Name -->
+    <div class="onb-step" data-step="1">
+      <h2 class="onb-title">¿Cómo te llamas?</h2>
+      <p class="onb-text">Para personalizar la práctica diaria.</p>
+      <div class="field">
+        <label class="label">Tu nombre</label>
+        <input type="text" id="onb-name" class="input" placeholder="Juan" />
+      </div>
+      <div class="onb-nav">
+        <button class="btn ghost" onclick="onbBack()">← Atrás</button>
+        <button class="btn primary" onclick="onbNext()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Goals -->
+    <div class="onb-step" data-step="2">
+      <h2 class="onb-title">Tus objetivos</h2>
+      <p class="onb-text">
+        Define qué querés trabajar en cada área. Cuanto más concretos, mejor — los ejercicios diarios se ajustan a ellos. Podés editarlos cuando quieras.
+      </p>
+      <div class="category-grid" id="onb-categories">
+        <!-- filled by JS -->
+      </div>
+      <div class="onb-nav">
+        <button class="btn ghost" onclick="onbBack()">← Atrás</button>
+        <button class="btn primary" onclick="onbNext()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Confirm -->
+    <div class="onb-step" data-step="3">
+      <div style="font-family:var(--serif); font-size:64px; text-align:center; margin-bottom:12px; color:var(--gold)">✓</div>
+      <h2 class="onb-title text-center">Todo listo</h2>
+      <p class="onb-text" style="text-align:left">
+        Reglas operativas del programa:
+        <br><br>
+        <strong style="color:var(--ink)">1.</strong> El hábito vence al impulso. 5 minutos cada día gana a 1 hora esporádica.
+        <br><br>
+        <strong style="color:var(--ink)">2.</strong> Cada día te muestra el ejercicio y la cita del estudio que lo respalda. Leelo. La práctica funciona mejor cuando entendés por qué.
+        <br><br>
+        <strong style="color:var(--ink)">3.</strong> Si fallás un día, seguís. El programa mide tendencia, no perfección.
+        <br><br>
+        Empezás con <strong style="color:var(--gold)">Día 1: Inventario de lo bueno</strong>.
+      </p>
+      <div class="text-center" style="margin-top:36px">
+        <button class="btn primary" onclick="finishOnboarding()">Entrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MAIN APP ───────────────────────────────────────────── -->
+<div id="app" class="app" style="display:none">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-text">
+        <div class="brand-title">Veintiocho</div>
+        <div class="brand-sub">v0.3 · práctica</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="nav-item active" data-view="dashboard"><span class="nav-icon">●</span> Hoy</div>
+      <div class="nav-item" data-view="practice"><span class="nav-icon">▶</span> Ejercicio del día</div>
+      <div class="nav-item" data-view="journey"><span class="nav-icon">▦</span> Programa 28 días</div>
+      <div class="nav-item" data-view="goals"><span class="nav-icon">◆</span> Objetivos</div>
+      <div class="nav-item" data-view="journal"><span class="nav-icon">▤</span> Diario</div>
+      <div class="nav-item" data-view="tools"><span class="nav-icon">⚙</span> Herramientas</div>
+      <div class="nav-item" data-view="library"><span class="nav-icon">▣</span> Biblioteca</div>
+      <div class="nav-item" data-view="settings"><span class="nav-icon">⚙</span> Ajustes</div>
+    </nav>
+    <div class="sidebar-stat">
+      <div class="sidebar-stat-label">Racha</div>
+      <div class="sidebar-stat-value" id="sb-streak">0</div>
+      <div class="sidebar-stat-sub">días consecutivos</div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ─── Dashboard ─────────────────────────────────── -->
+    <section class="view active" id="view-dashboard">
+      <div class="hero">
+        <div class="hero-eyebrow">Buenos días <span id="hero-name">Juan</span></div>
+        <h1 class="hero-title" id="hero-title">Tu ejercicio de hoy</h1>
+        <p class="hero-sub" id="hero-sub">5 minutos. Una práctica simple. Resultados medibles a lo largo del programa.</p>
+        <button class="btn primary" onclick="goView('practice')">Ir al ejercicio →</button>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-label">Día actual</div>
+          <div class="stat-value"><span id="stat-day">1</span><span style="font-size:18px; color:var(--ink-mute)">/28</span></div>
+          <div class="stat-foot" id="stat-day-title">Inventario de lo bueno</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Racha</div>
+          <div class="stat-value" id="stat-streak">0</div>
+          <div class="stat-foot">días seguidos</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Entradas</div>
+          <div class="stat-value" id="stat-blessings">0</div>
+          <div class="stat-foot">en tu diario</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Progreso</div>
+          <div class="stat-value"><span id="stat-pct">0</span><span style="font-size:18px">%</span></div>
+          <div class="stat-foot">del programa</div>
+        </div>
+      </div>
+
+      <div class="affirm" id="affirm">
+        "La gratitud es la disposición a reconocer y apreciar lo bueno en la vida." — Robert Emmons
+      </div>
+
+      <div class="grid cols-2">
+        <div class="card glow">
+          <div class="card-eyebrow">Objetivo activo</div>
+          <div class="card-title" id="focus-goal">Definí tus objetivos</div>
+          <p class="text-soft mt-sm" id="focus-cat">Andá a Objetivos para añadir</p>
+          <button class="btn sm mt-md" onclick="goView('goals')">Ver objetivos →</button>
+        </div>
+        <div class="card">
+          <div class="card-eyebrow">Mañana</div>
+          <div class="card-title">Próximo ejercicio</div>
+          <p class="text-soft mt-sm" id="next-practice">—</p>
+          <button class="btn sm mt-md" onclick="goView('library')">Ver todos los ejercicios →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Daily Practice ────────────────────────────── -->
+    <section class="view" id="view-practice">
+      <div class="page-head">
+        <div class="page-eyebrow"><span class="pill gold" id="prac-pill">Día 1 de 28</span></div>
+        <h1 class="page-title" id="prac-title">Inventario de lo bueno</h1>
+        <p class="page-sub" id="prac-intro">—</p>
+      </div>
+
+      <!-- Personalized hook -->
+      <div class="card glow mb-md" id="prac-hook">
+        <div class="card-eyebrow">Contexto del día</div>
+        <div id="prac-hook-body" style="font-size:15px; line-height:1.6"></div>
+      </div>
+
+      <!-- Science behind it -->
+      <div class="card mb-md" id="prac-science-card" style="border-left:3px solid var(--gold)">
+        <div class="card-eyebrow">Lo que dice la investigación</div>
+        <div id="prac-science-body" style="font-size:14.5px; line-height:1.7; color:var(--ink-soft)"></div>
+      </div>
+
+      <!-- Steps -->
+      <div class="card mb-md">
+        <div class="card-eyebrow">Pasos del ejercicio</div>
+        <div class="card-title mb-sm">Hacelo sin apuro</div>
+        <div id="prac-steps"></div>
+      </div>
+
+      <!-- Workspace: blessings list -->
+      <div class="card mb-md" id="prac-workspace">
+        <div class="card-eyebrow">Tu trabajo de hoy</div>
+        <div class="card-title">Lista de 10 agradecimientos</div>
+        <p class="text-soft mt-sm">Anotá diez cosas que agradecés <strong>y por qué</strong>. Lo importante no es la lista — es notar el "por qué", que es donde aparece la emoción.</p>
+        <div class="gratitude-list" id="blessings-list"></div>
+        <button class="btn sm mt-md" onclick="addBlessing()">+ Añadir</button>
+      </div>
+
+      <!-- Reflection -->
+      <div class="card mb-md">
+        <div class="card-eyebrow">Bitácora</div>
+        <div class="card-title">¿Qué notaste hoy?</div>
+        <textarea id="prac-reflection" class="textarea mt-sm" placeholder="Una sensación, un cambio de ánimo, una persona que apareció, un detalle que pasaste por alto…"></textarea>
+      </div>
+
+      <!-- Day switcher (beta) -->
+      <div class="card mb-md" style="background:rgba(200,154,106,0.05); border-color:var(--border-strong)">
+        <div class="card-eyebrow">Modo beta · navegación libre</div>
+        <div class="flex between center mt-sm" style="flex-wrap:wrap; gap:12px">
+          <div>
+            <div style="font-family:var(--serif); font-size:18px">Saltar a otro día</div>
+            <div class="small text-mute">Todos los ejercicios están disponibles para revisar</div>
+          </div>
+          <div class="flex gap-sm center">
+            <select id="day-jumper" class="select" style="width:auto; min-width:200px"></select>
+            <button class="btn sm" onclick="jumpToDay()">Ir →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete -->
+      <div class="flex between center mt-md">
+        <div>
+          <button class="btn ghost" onclick="goView('library')">↺ Ver otros ejercicios</button>
+        </div>
+        <div class="flex gap-sm">
+          <button class="btn" onclick="saveProgress()">Guardar</button>
+          <button class="btn primary" onclick="completeDay()">Marcar como hecho ✓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Journey ───────────────────────────────────── -->
+    <section class="view" id="view-journey">
+      <div class="page-head">
+        <div class="page-eyebrow">Programa</div>
+        <h1 class="page-title">28 días, 28 ejercicios</h1>
+        <p class="page-sub">Hacelos en orden o saltá al que necesites. Cada uno tarda 5–10 minutos.</p>
+      </div>
+      <div class="journey" id="journey-grid"></div>
+      <div class="affirm mt-lg">
+        La consistencia importa más que la perfección. Si perdés un día, simplemente seguí.
+      </div>
+    </section>
+
+    <!-- ─── Goals ─────────────────────────────────────── -->
+    <section class="view" id="view-goals">
+      <div class="page-head">
+        <div class="page-eyebrow">Lo que querés trabajar</div>
+        <h1 class="page-title">Objetivos</h1>
+        <p class="page-sub">Sé específico. Los ejercicios diarios usan estos objetivos para personalizar el contenido. Marcá el círculo cuando se cumpla.</p>
+      </div>
+      <div class="grid cols-2" id="goals-grid"></div>
+    </section>
+
+    <!-- ─── Journal ───────────────────────────────────── -->
+    <section class="view" id="view-journal">
+      <div class="page-head">
+        <div class="page-eyebrow">Tu camino</div>
+        <h1 class="page-title">Diario de gratitud</h1>
+        <p class="page-sub">Todas tus entradas, ordenadas por día.</p>
+      </div>
+      <div class="flex gap-sm mb-md">
+        <button class="btn sm" onclick="exportJournal()">↓ Exportar JSON</button>
+        <button class="btn sm" onclick="printJournal()">⎙ Imprimir</button>
+      </div>
+      <div id="journal-list"></div>
+    </section>
+
+    <!-- ─── Tools ─────────────────────────────────────── -->
+    <section class="view" id="view-tools">
+      <div class="page-head">
+        <div class="page-eyebrow">Herramientas</div>
+        <h1 class="page-title">Ejercicios sueltos</h1>
+        <p class="page-sub">Prácticas concretas que podés usar cuando quieras, dentro o fuera del programa.</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card tool-card" onclick="openTool('check')">
+          <div class="tool-icon">◆</div>
+          <h3>Carta de intención</h3>
+          <p>Escribite una promesa concreta para un objetivo financiero o material (Día 17).</p>
+        </div>
+        <div class="card tool-card" onclick="openTool('wishes')">
+          <div class="tool-icon">▲</div>
+          <h3>Top 10 objetivos</h3>
+          <p>Tus diez objetivos prioritarios. Releelos cada día (Días 13, 20, 22).</p>
+        </div>
+        <div class="card tool-card" onclick="openTool('rock')">
+          <div class="tool-icon">◐</div>
+          <h3>Anclaje nocturno</h3>
+          <p>Anotá lo mejor del día antes de dormir. Mejora el sueño y el ánimo (Día 2).</p>
+        </div>
+        <div class="card tool-card" onclick="openTool('todo')">
+          <div class="tool-icon">▢</div>
+          <h3>Lista de tareas</h3>
+          <p>Encuadrá tus pendientes como ya resueltos para reducir la ansiedad (Día 18).</p>
+        </div>
+        <div class="card tool-card" onclick="openTool('healing')">
+          <div class="tool-icon">○</div>
+          <h3>Reencuadre vincular</h3>
+          <p>10 cosas que sí valorás de una relación difícil (Día 15).</p>
+        </div>
+        <div class="card tool-card" onclick="openTool('mistakes')">
+          <div class="tool-icon">↺</div>
+          <h3>Reencuadre de errores</h3>
+          <p>Identificá 10 aprendizajes de un error pasado (Día 26).</p>
+        </div>
+      </div>
+
+      <div id="tool-pane" style="margin-top:32px"></div>
+    </section>
+
+    <!-- ─── Library ───────────────────────────────────── -->
+    <section class="view" id="view-library">
+      <div class="page-head">
+        <div class="page-eyebrow">Biblioteca</div>
+        <h1 class="page-title">Los 28 ejercicios</h1>
+        <p class="page-sub">Referencia completa. Hacé click en cualquiera para leerlo o ir directo a practicarlo.</p>
+      </div>
+      <div id="library-list"></div>
+    </section>
+
+    <!-- ─── Settings ──────────────────────────────────── -->
+    <section class="view" id="view-settings">
+      <div class="page-head">
+        <div class="page-eyebrow">Configuración</div>
+        <h1 class="page-title">Ajustes</h1>
+      </div>
+      <div class="card mb-md">
+        <div class="card-title mb-sm">Tu perfil</div>
+        <div class="field">
+          <label class="label">Nombre</label>
+          <input id="set-name" class="input" type="text" />
+        </div>
+        <button class="btn primary sm" onclick="saveName()">Guardar</button>
+      </div>
+      <div class="card mb-md">
+        <div class="card-title mb-sm">Tu programa</div>
+        <p class="text-soft small">Empezaste el <span id="set-start">—</span></p>
+        <p class="text-soft small mt-sm">Día actual: <span id="set-day">1</span> · Ejercicios hechos: <span id="set-done">0</span></p>
+        <div class="flex gap-sm mt-md">
+          <button class="btn sm" onclick="exportAll()">↓ Exportar respaldo</button>
+          <button class="btn sm danger" onclick="resetJourney()">↺ Reiniciar programa</button>
+        </div>
+      </div>
+
+      <div class="card mb-md" style="border-color:var(--border-strong)">
+        <div class="card-eyebrow">Backend</div>
+        <div class="card-title mb-sm">Sincronización con Google Sheets</div>
+        <p class="text-soft small">Pegá la URL del Apps Script publicado como Web App. Cada vez que completes un día, se escribe una fila en tu Sheet. Funciona desde iPad, PC, móvil con la misma URL.</p>
+        <div class="field mt-md">
+          <label class="label">Endpoint del Sheet</label>
+          <input class="input" id="sync-endpoint" type="url" placeholder="https://script.google.com/macros/s/AKfy.../exec" />
+        </div>
+        <div class="flex gap-sm" style="flex-wrap:wrap">
+          <button class="btn sm primary" onclick="saveSync()">Guardar endpoint</button>
+          <button class="btn sm" onclick="testSync()">Probar conexión</button>
+          <button class="btn sm" onclick="pushAll()">Sincronizar todo</button>
+        </div>
+        <p class="text-soft small mt-md" id="sync-status">Estado: <span style="color:var(--ink-mute)">sin configurar</span></p>
+        <details class="mt-md" style="font-size:13px; color:var(--ink-soft)">
+          <summary style="cursor:pointer; color:var(--gold)">¿Cómo conecto mi Sheet?</summary>
+          <ol style="padding-left:20px; line-height:1.7; margin-top:10px">
+            <li>Abrí tu Sheet → menú <strong>Extensiones → Apps Script</strong>.</li>
+            <li>Pegá el contenido de <code>apps-script.js</code> (incluido en el repo).</li>
+            <li>Guardá (Ctrl+S).</li>
+            <li><strong>Deploy → New deployment → Web app</strong>. Execute as: Me. Who has access: Anyone.</li>
+            <li>Copiá la URL <code>/exec</code> y pegala arriba.</li>
+            <li>Tocá "Probar conexión".</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-title mb-sm">Sobre esta app</div>
+        <p class="text-soft small">
+          Basada en literatura de psicología positiva: Robert Emmons, Martin Seligman, Sonja Lyubomirsky, Brené Brown, James Clear, Carol Dweck. Tus datos viven en tu navegador y, si configurás el endpoint, también en tu propio Google Sheet.
+        </p>
+        <p class="text-soft small mt-sm" style="color:var(--ink-mute)">
+          v0.3 · beta
+        </p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-back" id="modal-back" onclick="closeModal(event)">
+  <div class="modal" id="modal" onclick="event.stopPropagation()"></div>
+</div>
+
+<!-- Toasts -->
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script>
+/* ============================================================
+   28 · App Logic
+   ============================================================ */
+
+// ── 28 Day Curriculum ─────────────────────────────────────────
+// Cada día tiene: hook (contexto personalizado), science (estudio citado), steps
+const PRACTICES = [
+  { num: 1, title: "Inventario de lo bueno", icon: "●", category: "all",
+    intro: "El punto de partida. Diez agradecimientos por la mañana, con su porqué.",
+    hook: name => `${name}, esto lo vas a repetir cada mañana del programa. Es la base operativa de toda la práctica. No te lo estoy diciendo por intuición — está medido.`,
+    science: "Emmons & McCullough (2003, J. of Personality and Social Psychology) asignaron 192 adultos a tres grupos durante 10 semanas: listar cosas que agradecían, listar molestias, o eventos neutros. El grupo gratitud reportó 25% más bienestar subjetivo, hizo 1.5h más de ejercicio semanal y tuvo menos síntomas físicos. El efecto requiere el ‘por qué’ — sin el porqué, es solo una lista.",
+    steps: [
+      "Apenas te levantes, anotá 10 cosas que valorás en tu vida ahora.",
+      "Para cada una escribí brevemente POR QUÉ — sin esto el efecto se diluye (es el hallazgo replicado).",
+      "Releé en voz baja, despacio.",
+      "Mañana lo repetís. El efecto se nota a partir de la 2ª semana."
+    ]
+  },
+  { num: 2, title: "Anclaje nocturno", icon: "◐", category: "all",
+    intro: "Antes de dormir, anotá lo mejor del día. Mejora el sueño y el ánimo.",
+    hook: name => `Hoy sumás el ejercicio nocturno. Vas a hacer la lista matutina como ayer, más una entrada antes de dormir. Dos minutos.`,
+    science: "Seligman, Steen, Park & Peterson (2005, American Psychologist): 411 adultos hicieron ‘Three Good Things’ —escribir 3 cosas buenas del día y por qué pasaron— durante una semana. El efecto sobre felicidad y reducción de síntomas depresivos persistió 6 meses después, sin más intervención. Es el ejercicio con efecto sostenido más largo medido en la literatura.",
+    steps: [
+      "Hacé tu lista matutina como ayer.",
+      "Antes de dormir, abrí la app (Herramientas → Anclaje nocturno).",
+      "Anotá la mejor cosa que pasó hoy y POR QUÉ pasó — esa segunda parte es la clave del estudio.",
+      "Repetilo cada noche del programa."
+    ]
+  },
+  { num: 3, title: "Personas cercanas", icon: "○", category: "relationships",
+    intro: "Tres personas importantes — cinco cosas concretas que valorás de cada una.",
+    hook: name => `Las relaciones son el predictor más fuerte de bienestar a largo plazo. Hoy hacés visible lo que damos por sentado.`,
+    science: "Estudio de Harvard sobre desarrollo adulto (Vaillant, Waldinger; 80+ años de seguimiento a 724 hombres): el predictor más fuerte de salud y satisfacción a los 80 años no fue dinero, fama ni colesterol — fue la calidad de relaciones cercanas a los 50. Algoe (2012, ‘find-remind-bind theory’) muestra que expresar gratitud a una pareja predice mayor satisfacción del vínculo medida 6 meses después.",
+    steps: [
+      "Lista matutina.",
+      "Elegí 3 personas cercanas. Foto del celular ayuda.",
+      "Para cada una, escribí 5 cosas CONCRETAS que valorás. No ‘es buena’ — sino ‘me escucha cuando estoy mal’.",
+      "Opcional (con mayor efecto medido): mandale un mensaje a una contándole UNA de esas cinco.",
+      "Anclaje nocturno antes de dormir."
+    ]
+  },
+  { num: 4, title: "El cuerpo que tenés", icon: "✚", category: "health",
+    intro: "Notá las funciones que ya están funcionando.",
+    hook: name => `El sesgo de negatividad hace que registres los dolores y olvides lo que sí funciona. Hoy lo balanceás.`,
+    science: "Hill, Allemand & Roberts (2013) encontraron que la gratitud disposicional predice mejor salud autoreportada, mediada por mejor sueño, más actividad física y mayor adherencia a tratamientos médicos. No es que la gratitud sane — es que las personas agradecidas cuidan mejor su cuerpo porque registran lo que tienen y quieren conservarlo.",
+    steps: [
+      "Lista matutina.",
+      "Anotá visible (espejo, fondo de pantalla): ‘Mi cuerpo me sostiene cada día’.",
+      "Cada vez que la veas hoy, pausá 3 segundos y notá una función que está funcionando bien (caminás, ves, escuchás, digerís, dormís).",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 5, title: "Inventario del pasado", icon: "↶", category: "all",
+    intro: "Diez cosas del pasado que sumaron a quién sos hoy.",
+    hook: name => `${name}, hoy mirás atrás. El ‘savoring’ es una habilidad entrenable — no es nostalgia, es procesar lo bueno que ya tenés.`,
+    science: "Bryant, Smart & King (2005) hicieron que participantes recordaran y describieran un evento positivo del pasado durante 10 minutos al día, una semana. Reportaron aumentos significativos de felicidad subjetiva vs. controles. Lyubomirsky integra esto en su modelo: el 40% de la felicidad sostenida es ‘actividad intencional’ — qué hacés con tu atención.",
+    steps: [
+      "Lista matutina.",
+      "10 minutos de mirar atrás: infancia, escuela, viajes, trabajos, vínculos.",
+      "Anotá 10 cosas del pasado que sumaron, con su porqué.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 6, title: "Lo bueno del trabajo", icon: "◇", category: "career",
+    intro: "Registro mental de lo que sí funciona en tu trabajo, todo el día.",
+    hook: name => `El cerebro registra lo malo con 5× más fuerza que lo bueno. Hoy corregís ese sesgo en el contexto donde más pesa.`,
+    science: "Baumeister et al. (2001, ‘Bad is Stronger than Good’, Review of General Psychology): metaanálisis confirmó que eventos negativos tienen un peso emocional 3 a 5 veces mayor que eventos positivos equivalentes. Es ahorro evolutivo (más útil detectar amenazas que oportunidades). El ejercicio de hoy corrige ese sesgo deliberadamente en el ámbito laboral, donde se acumula más rumiación.",
+    steps: [
+      "Lista matutina.",
+      "Hoy en el trabajo, cada vez que algo te resulte útil o bien hecho — registralo en una nota o mentalmente.",
+      "Buscá activamente: herramienta, colega, conversación, proceso, decisión propia.",
+      "Apuntá a 10 registros a lo largo del día.",
+      "Si es fin de semana, hacelo el próximo día de trabajo.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 7, title: "Reencuadre cognitivo", icon: "↻", category: "all",
+    intro: "Diez molestias actuales — reescritas en clave operativa.",
+    hook: name => `No es ‘pensar positivo’. Es identificar el pensamiento automático y darle una alternativa más útil. Técnica central en TCC.`,
+    science: "Aaron Beck (años 70, fundador de la Terapia Cognitivo-Conductual): la ‘reestructuración cognitiva’ — identificar pensamiento automático, evaluar evidencia, generar alternativa — es la intervención psicoterapéutica más estudiada del siglo XX. Metaanálisis (Hofmann et al. 2012) confirman su eficacia para depresión, ansiedad, fobias.",
+    steps: [
+      "Lista matutina.",
+      "Anotá 10 cosas que te molestan en tu vida ahora.",
+      "Para cada una escribí: ‘¿Qué me está enseñando?’ o ‘¿Qué micro-acción puedo controlar?’.",
+      "Hoy: probá pasar el día sin quejarte verbalmente. Si se te escapa, agregá una observación concreta no negativa.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 8, title: "Comer con atención", icon: "✸", category: "all",
+    intro: "Antes de cada comida, una pausa de 3 segundos.",
+    hook: name => `La práctica más simple de mindfulness, y la única que tu día ya te da el momento para hacer.`,
+    science: "Kabat-Zinn (Univ. Massachusetts, 1979) creó MBSR (Reducción de Estrés Basada en Mindfulness). Metaanálisis (Khoury et al. 2013, Clinical Psychology Review, 209 estudios, 12.000 participantes) confirma efectos moderados-grandes sobre ansiedad, estrés y depresión. La práctica de comer con atención es el ejercicio introductorio estándar del programa MBSR de 8 semanas.",
+    steps: [
+      "Lista matutina.",
+      "Antes de cada comida o bebida hoy (incluido un vaso de agua), pausá 3 segundos.",
+      "Mirá lo que tenés delante: color, olor, textura.",
+      "Primer bocado o sorbo, despacio. Después seguí normal.",
+      "Si te olvidás, volvé a empezar en la próxima.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 9, title: "Relación con el dinero", icon: "$", category: "finances",
+    intro: "Cada gasto te dio algo. Hoy lo hacés explícito.",
+    hook: name => `La ansiedad financiera deteriora la toma de decisiones — y la rumiación sobre dinero pasado bloquea acción presente. Hoy bajás el ruido para poder ver mejor.`,
+    science: "Mani, Mullainathan, Shafir & Zhao (2013, Science): la escasez financiera reduce capacidad cognitiva equivalente a perder 13 puntos de IQ o una noche entera sin dormir. La rumiación monetaria amplifica esto. Dunn, Gilbert & Wilson (2011, ‘If Money Doesn’t Make You Happy, You’re Probably Spending It Wrong’) muestran que reencuadrar gastos como ‘compra de experiencias / tiempo / vínculo’ mejora satisfacción reportada.",
+    steps: [
+      "Lista matutina.",
+      "Revisá gastos o suscripciones recientes. Para 10 de ellos, anotá QUÉ recibiste a cambio (vivienda, energía, comida, transporte, conexión, salud).",
+      "Para cuentas por pagar: escribí qué servicio ya estás usando antes de pagar.",
+      "Notá si cambia el tono interno con que pensás ‘plata’.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 10, title: "Reconocimiento silencioso", icon: "○", category: "all",
+    intro: "Diez personas de servicio — gracias real o mental.",
+    hook: name => `Reconocer al cajero, repartidor, conductor no cambia sus vidas dramáticamente. Cambia la tuya — y de paso mejora interacciones futuras.`,
+    science: "Bartlett & DeSteno (2006, Psychological Science): inducir gratitud experimentalmente aumenta conductas prosociales — incluso hacia desconocidos no relacionados con quien generó la gratitud. Algoe (2012) muestra que expresar gratitud aumenta la disposición del receptor a ayudar nuevamente. La gratitud expresada es lubricante social medible.",
+    steps: [
+      "Lista matutina.",
+      "Identificá 10 personas que te dan algún servicio hoy.",
+      "Si están presentes: contacto visual + gracias con nombre si lo sabés.",
+      "Si no están: agradecimiento mental con detalle (al equipo de limpieza nocturna, al diseñador de un objeto que usás).",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 11, title: "Primera hora consciente", icon: "☀", category: "all",
+    intro: "La primera hora del día — sin teléfono, con atención.",
+    hook: name => `Cómo empezás el día tiene efecto medible sobre las 8 horas siguientes. Especialmente el primer contacto con pantalla.`,
+    science: "Mark et al. (UC Irvine, 2008): el procesamiento de estímulos digitales en la primera media hora del día aumenta cortisol y reduce capacidad de foco profundo durante el resto del día. Walsh et al. (2014) replicaron en contexto laboral: 30 min de tareas digitales no estratégicas al inicio reducen calidad de decisiones complejas posteriores.",
+    steps: [
+      "Mañana: al despertar, antes de tocar el teléfono, pausá 1 minuto.",
+      "Nombrá mentalmente 3 cosas que ya tenés.",
+      "Preparate (cama, ducha, café) con atención a lo que tocás.",
+      "Después sí, lista matutina como siempre.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 12, title: "Carta de gratitud", icon: "♦", category: "relationships",
+    intro: "Una persona que te marcó — una carta detallada.",
+    hook: name => `Este es el ejercicio individual con mayor efecto medido sobre felicidad en toda la literatura de psicología positiva.`,
+    science: "Seligman et al. (2005): el ‘Gratitude Visit’ —escribir una carta de gratitud detallada y leerla en persona— produjo el mayor pico de felicidad medido (vs. otras intervenciones) y el efecto se mantuvo 1 mes. Si no se entrega en persona, el efecto es menor pero significativo. Es el ejercicio más recomendado por Seligman 20 años después.",
+    steps: [
+      "Lista matutina.",
+      "Pensá una persona que hizo una diferencia real en quién sos y nunca se lo dijiste explícitamente.",
+      "Escribile una carta de 300 palabras: qué hizo, qué impacto tuvo, qué te dio.",
+      "Idealmente: leésela en persona o por videollamada. Si no: mandala o llamala y contásela.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 13, title: "Top 10 objetivos", icon: "▲", category: "all",
+    intro: "Tus diez objetivos concretos, escritos con detalle.",
+    hook: name => `Escribir los objetivos no los manifiesta. Los hace operables — y eso sí cambia la probabilidad de alcanzarlos.`,
+    science: "Locke & Latham (Goal-Setting Theory, 50 años de investigación, 1000+ estudios): objetivos específicos y desafiantes producen mejor desempeño que ‘hacer lo mejor posible’ en ~90% de los estudios revisados. Matthews (2015) replicó con muestra de 267 adultos: escribir objetivos aumentó tasa de logro a los 4 semanas en 42%.",
+    steps: [
+      "Lista matutina.",
+      "Andá a Herramientas → Top 10 objetivos.",
+      "Para cada uno: escribilo concreto, medible, con plazo. No ‘ganar más’ — sino ‘cobrar 3.500 USD por proyecto antes de diciembre’.",
+      "Para 3 de ellos, 1 minuto cerrando los ojos: el día concreto en que ya está. Qué hacés distinto.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 14, title: "Día visualizado", icon: "◉", category: "all",
+    intro: "Visualizá tu día por adelantado — concreto, no idealizado.",
+    hook: name => `${name}, los atletas olímpicos hacen ensayo mental antes de competir. No es magia — es preparación neural.`,
+    science: "Taylor, Pham, Rivkin & Armor (1998, American Psychologist): la ‘simulación mental de proceso’ (imaginar los pasos concretos) supera a la ‘simulación de resultado’ (solo imaginar el éxito) en estudios con estudiantes universitarios. Pham & Taylor (1999): el grupo que imaginó el PROCESO de estudiar obtuvo mejores notas que el grupo que imaginó solo la NOTA alta. Visualización útil = concreta + proceso, no fantasía + resultado.",
+    steps: [
+      "Lista matutina.",
+      "Repasá mentalmente cada evento, reunión, traslado de hoy.",
+      "Para cada uno, imaginá los PASOS de cómo lo manejás bien — no solo el resultado.",
+      "Si ves un obstáculo, imaginá la respuesta concreta. Eso baja ansiedad anticipatoria.",
+      "Al final del día, evaluá qué tan cerca o lejos estuvo.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 15, title: "Reencuadre vincular", icon: "○", category: "relationships",
+    intro: "Una relación difícil — 10 cosas que sí valorás.",
+    hook: name => `No es perdonar ni justificar. Es completar el cuadro — porque tu sesgo de negatividad ya borró la mitad de la imagen.`,
+    science: "Gottman & Levenson (años 90, ‘Magic Ratio’): en relaciones de pareja, una proporción de 5 interacciones positivas por cada 1 negativa predice durabilidad del vínculo con ~94% de precisión. Por debajo de 1:1, ruptura altamente probable. El ejercicio de hoy reequilibra tu registro mental — no para mantener una relación dañina, sino para verla completa antes de decidir.",
+    steps: [
+      "Lista matutina.",
+      "Elegí UNA relación complicada (vigente o pasada).",
+      "Anotá 10 cosas que sí valorás de esa persona o de lo vivido. Buscá hasta encontrar las 10.",
+      "Esto es para vos, no para enviarle nada.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 16, title: "El cuerpo con detalle", icon: "✚", category: "health",
+    intro: "Pasado + presente + futuro del cuerpo.",
+    hook: name => `Hoy hacés un escaneo completo. Termina con una acción concreta — no con un deseo.`,
+    science: "Mills et al. (2015, Spiritual Clinical Psychology): pacientes con insuficiencia cardíaca asistólica que llevaron un diario de gratitud 8 semanas mostraron reducción de marcadores inflamatorios y mejor variabilidad de frecuencia cardíaca vs. controles. Wood, Joseph et al. (2009): la gratitud predice mejor calidad de sueño, controlando por personalidad. Pero el efecto requiere acción — no solo notar.",
+    steps: [
+      "Lista matutina.",
+      "Recordá 3 momentos en los que te sentiste físicamente bien.",
+      "Listá 5 funciones de tu cuerpo que ahora funcionan.",
+      "Elegí 1 aspecto que querés mejorar y escribí UN paso concreto que empezás esta semana (no ‘hacer dieta’ — sino ‘caminar 20 min los lunes, miércoles y viernes a las 7am’).",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 17, title: "Carta de intención", icon: "◆", category: "finances",
+    intro: "Compromiso escrito con cantidad, plazo y primer paso.",
+    hook: name => `Escribir el compromiso aumenta la probabilidad de acción. Y agregar el ‘cuándo’ y el ‘cómo’ la duplica.`,
+    science: "Gollwitzer (1999, ‘Implementation Intentions’): planes ‘if-then’ —‘si X situación, entonces Y acción’— duplican la tasa de cumplimiento de metas vs. solo tener intención. Metaanálisis de 94 estudios (Gollwitzer & Sheeran 2006) muestra efecto mediano-grande consistente. Hoy formalizás tu compromiso con esa estructura.",
+    steps: [
+      "Lista matutina.",
+      "Andá a Herramientas → Carta de intención. Cantidad, moneda, para qué, plazo realista.",
+      "Tenelo visible — no como talismán, como recordatorio operativo.",
+      "Escribí UNA acción ‘if-then’ esta semana: ‘Si es domingo a las 10am, entonces reviso opciones de inversión 30 min’.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 18, title: "Pendientes resueltos", icon: "▢", category: "all",
+    intro: "Las 3 tareas que más pesan — visualizadas + micro-paso hoy.",
+    hook: name => `${name}, las tareas postergadas ocupan memoria mental aunque no las hagas. Hoy las cerrás o las achicás.`,
+    science: "Efecto Zeigarnik (1927, replicado por Masicampo & Baumeister 2011): tareas inconclusas persisten en memoria de trabajo y deterioran concentración hasta que se completan o se planifican explícitamente. Solo ESCRIBIR un plan concreto para la tarea libera el espacio mental, aunque no se ejecute todavía. Eso es lo que hacés hoy.",
+    steps: [
+      "Lista matutina.",
+      "Anotá 5–10 pendientes que cargás mentalmente.",
+      "Elegí las 3 que más pesan.",
+      "Para cada una: 30 seg cerrando los ojos imaginando que ya está hecha.",
+      "Después escribí UN micro-paso de 5 minutos que podés hacer HOY para cada una.",
+      "Hacé los que puedas. Anclaje nocturno."
+    ]
+  },
+  { num: 19, title: "Caminata atenta", icon: "→", category: "all",
+    intro: "100 pasos. Sin teléfono. Atención al cuerpo.",
+    hook: name => `Caminar sin distracción no es ‘perder tiempo’ — es de las pocas formas probadas de bajar rumiación.`,
+    science: "Bratman et al. (2015, PNAS): 90 minutos de caminata en naturaleza reducen actividad en córtex prefrontal subgenual (área asociada a rumiación) vs. caminata urbana, en muestra de 38 adultos. Incluso versiones cortas (15–30 min) muestran efecto sobre estado de ánimo. La clave: sin estímulos digitales paralelos.",
+    steps: [
+      "Lista matutina.",
+      "Durante el día, salí a caminar al menos 100 pasos (90 segundos). Más es mejor.",
+      "Sin auriculares. Sin teléfono en la mano.",
+      "Notá: contacto del pie con el piso, aire, sonidos, lo que ves.",
+      "Cuando tu mente se vaya (va a ir), volvé al pie sin juicio.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 20, title: "Atención al pecho", icon: "○", category: "all",
+    intro: "Atención al pecho mientras releés tus objetivos.",
+    hook: name => `Lo que sostiene atención en el cuerpo (no solo en la cabeza) integra mejor las metas. Práctica clásica de mindfulness aplicada a objetivos.`,
+    science: "Killingsworth & Gilbert (2010, Science, muestra de 2.250 adultos vía app): la mente está vagando 47% del tiempo, y el vagar mental predice peor estado de ánimo más que cualquier actividad medida. Estar presente —incluso en una tarea aburrida— se asocia a más felicidad que tener la mente en otro lado mientras hacés algo placentero.",
+    steps: [
+      "Lista matutina.",
+      "Sentate cómodo. Cerrá los ojos. Llevá la atención al pecho — donde se mueve la respiración.",
+      "Quedate ahí 2 minutos. Cuando la mente se vaya, volvé sin juicio.",
+      "Abrí los ojos. Releé tu Top 10 sosteniendo la atención en el pecho.",
+      "Notá si alguno se siente distinto al leerlo así.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 21, title: "Tres apuestas del día", icon: "▲", category: "all",
+    intro: "Tres situaciones del día — definí qué sería un buen resultado.",
+    hook: name => `Definir qué sería ‘bueno’ por adelantado entrena detección. Después el cerebro lo busca.`,
+    science: "El sistema reticular activador filtra información según expectativas previas (literatura clásica de atención selectiva, Treisman 1960s en adelante). Si definís qué resultado buscás, aumentás probabilidad de notar señales relevantes. Es la base del ‘efecto Baader-Meinhof’ que todos experimentamos: comprás un auto y empezás a verlo en todos lados — no había más, los notabas más.",
+    steps: [
+      "Lista matutina.",
+      "Inicio del día: elegí 3 situaciones concretas de hoy.",
+      "Para cada una, escribí qué resultado sería bueno — específico, posible.",
+      "Durante el día, registrá 3 cosas inesperadas que sí funcionaron — incluso pequeñas.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 22, title: "Recordatorio físico", icon: "▤", category: "all",
+    intro: "Llevá tu Top 10 contigo y releelo 3 veces hoy.",
+    hook: name => `Lo que ves repetido pesa más en las decisiones del momento. Hoy aplicás eso a tus objetivos.`,
+    science: "Exposición espaciada (Ebbinghaus, replicado en aprendizaje y conducta): ver el mismo estímulo en momentos separados produce mejor codificación que verlo concentrado. Aplicado a metas: revisarlas 3 veces al día aumenta probabilidad de actuar coherentemente en decisiones intermedias del día — vs. fijarlas el lunes y olvidarlas hasta el viernes.",
+    steps: [
+      "Lista matutina.",
+      "Copiá tu Top 10 a una nota en el celular o imprimilo.",
+      "Releelo 3 veces hoy: mañana, mediodía, antes de dormir.",
+      "Cada vez, pausá en el #1. ¿Qué micro-decisión hoy lo acerca o lo aleja?",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 23, title: "Respiración consciente", icon: "≈", category: "all",
+    intro: "Cinco veces hoy: 5 respiraciones lentas (4 dentro, 6 fuera).",
+    hook: name => `Es la intervención más corta con efecto medible sobre estrés. 30 segundos por sesión.`,
+    science: "Brown & Gerbarg (2005, replicado en múltiples estudios): respiración a 5–6 ciclos por minuto (inhalación 4s, exhalación 6s) maximiza variabilidad de frecuencia cardíaca y activa el nervio vago (rama parasimpática). Estudios con biofeedback (Lehrer, Vaschillo) muestran reducción mensurable de cortisol y presión arterial. Es la base del biofeedback clínico.",
+    steps: [
+      "Lista matutina.",
+      "Cinco veces hoy (distribuidas), pará 30 segundos.",
+      "Hacé 5 respiraciones lentas: 4 segundos inhalar por la nariz, 6 segundos exhalar por la boca.",
+      "Notá el aire. Nada más.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 24, title: "Buenos deseos", icon: "⚹", category: "relationships",
+    intro: "Tres personas — les deseás algo concreto y bueno.",
+    hook: name => `Loving-kindness meditation tiene 30+ años de evidencia. Mejora vínculos. Pero el primer beneficiario sos vos.`,
+    science: "Fredrickson et al. (2008, J. of Personality and Social Psychology): práctica de metta (loving-kindness) durante 7 semanas aumentó emociones positivas diarias, recursos personales (mindfulness, apoyo social percibido) y satisfacción con la vida, vs. controles. Hutcherson et al. (2008): 7 minutos de metta hacia un desconocido aumentaron la valoración positiva de esa persona en una segunda exposición.",
+    steps: [
+      "Lista matutina.",
+      "Elegí 3 personas: una cercana, una neutral (cajero, colega lejano), una con la que estás distante.",
+      "Para cada una, 1 minuto cerrando los ojos: deseale algo bueno y concreto.",
+      "Notá que se siente bien para vos también. No es coincidencia — es el hallazgo del estudio.",
+      "Opcional: mensaje breve a alguna.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 25, title: "Atención plena", icon: "◐", category: "all",
+    intro: "Hoy registrás 7 detalles que normalmente pasarías por alto.",
+    hook: name => `Cuando entrenás atención, el mundo se vuelve más rico. No es poesía — es lo que muestra la investigación de mindfulness.`,
+    science: "Killingsworth & Gilbert (2010, ya citado): el vagar mental predice peor estado de ánimo. Kabat-Zinn (MBSR, 40 años de literatura): entrenar la atención a detalles sensoriales reduce rumiación. Hoy aplicás eso al día normal — no en retiro, en la vida cotidiana.",
+    steps: [
+      "Lista matutina.",
+      "Hoy registrá 7 detalles que normalmente pasarías por alto: luz en una pared, conversación oída, olor, expresión de alguien.",
+      "Por cada uno, una frase corta en la app.",
+      "No es ‘pensar bonito’ — es entrenar el ojo.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 26, title: "Reencuadre de errores", icon: "↺", category: "all",
+    intro: "Un error pasado — 10 cosas que aprendiste, ganaste o evitaste por él.",
+    hook: name => `No es ‘todo pasa por algo’. Es encontrar lo que sí ganaste — un error procesado deja de pesar.`,
+    science: "Carol Dweck (Stanford, ‘Mindset’, 2006): personas con ‘growth mindset’ —que ven el error como información, no como veredicto— muestran mejor desempeño a largo plazo, mayor persistencia y menor ansiedad ante desafíos. Moser et al. (2011, Psychological Science) midieron neuralmente: el cerebro de personas con growth mindset procesa el error con más atención y aprende más.",
+    steps: [
+      "Lista matutina.",
+      "Elegí UN error que todavía pesa.",
+      "Escribí 10 cosas que vinieron de él: aprendizaje, habilidad, persona que conociste, camino peor que evitaste, claridad sobre vos.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 27, title: "Vos mismo", icon: "◈", category: "personal",
+    intro: "Tres cosas concretas que valorás de vos.",
+    hook: name => `El diálogo interno crítico no produce mejora — produce ansiedad. El reconocimiento honesto sí mejora desempeño.`,
+    science: "Kristin Neff (Univ. Texas, 2003 en adelante): la autocompasión —reconocer fallos sin autocastigo— predice mejor regulación emocional, persistencia ante desafíos y bienestar que la autoestima alta. Metaanálisis (Marsh et al. 2017) confirma efectos sobre depresión, ansiedad y rendimiento. No es complacencia — es separar evaluación de identidad.",
+    steps: [
+      "Lista matutina.",
+      "Escribí 3 cosas concretas que valorás de vos. No ‘soy buena persona’ — sino ‘soy paciente con mi madre’.",
+      "Si te cuesta, preguntate qué diría de vos alguien que te quiere bien.",
+      "Releelo una vez en voz baja.",
+      "Cada vez que pases por un espejo hoy, pausá 1 segundo. Sin más.",
+      "Anclaje nocturno."
+    ]
+  },
+  { num: 28, title: "Cierre y siguiente paso", icon: "●", category: "all",
+    intro: "Día 28: integración + decisión de hábito.",
+    hook: name => `${name}, hiciste 28 días. Hoy decidís si fue un experimento aislado o el inicio de un hábito sostenible.`,
+    science: "Lally et al. (2010, European J. of Social Psychology): formación de hábito automático toma en promedio 66 días (rango 18–254 según la conducta). Es decir: 28 días NO formaron tu hábito todavía. Hoy elegís UNA práctica para seguir hasta el día 66 — donde la automaticidad se vuelve confiable. Clear (Atomic Habits): los hábitos sostenidos son los que tienen un cue específico, no los que dependen de motivación.",
+    steps: [
+      "Lista matutina como siempre.",
+      "Releé el primer día de tu diario. Notá la distancia.",
+      "Escribí 3 cambios concretos que notaste — internos o externos.",
+      "Decidí UNA sola práctica para seguir hasta el día 66. Solo una — es más sostenible que cinco.",
+      "Definí un cue específico: cuándo, dónde, después de qué. Ej: ‘después del primer café, abro la app y escribo 3 cosas’.",
+      "Programá el recordatorio. Anclaje nocturno final."
+    ]
+  }
+];
+
+const CATEGORIES = [
+  { id: 'relationships', label: 'Relaciones', icon: '♡', hint: 'pareja, familia, amistades…' },
+  { id: 'career',        label: 'Carrera',    icon: '◇', hint: 'trabajo soñado, proyectos…' },
+  { id: 'finances',      label: 'Finanzas',   icon: '$', hint: 'ingresos, ahorros, libertad…' },
+  { id: 'health',        label: 'Salud',      icon: '✚', hint: 'cuerpo, energía, bienestar…' },
+  { id: 'personal',      label: 'Personal',   icon: '★', hint: 'crecimiento, hábitos, sueños…' },
+  { id: 'material',      label: 'Material',   icon: '⬢', hint: 'casa, auto, viajes…' }
+];
+
+const AFFIRMATIONS = [
+  '"La gratitud es la disposición a reconocer y apreciar lo bueno en la vida." — Robert Emmons',
+  '"Las tres cosas buenas del día, escritas, mejoran el bienestar durante meses." — Martin Seligman',
+  '"La felicidad sostenida es 40% intencional — hábitos, no circunstancias." — Sonja Lyubomirsky',
+  '"Lo que recibe atención, crece." — William James',
+  '"Sos lo que hacés todos los días, no lo que hacés una vez." — James Clear',
+  '"El obstáculo es el camino." — Marco Aurelio',
+  '"No es lo que nos pasa, es cómo lo procesamos." — Epicteto',
+  '"La vulnerabilidad es la cuna del valor y la conexión." — Brené Brown',
+  '"Entre el estímulo y la respuesta hay un espacio. En ese espacio está nuestra libertad." — Viktor Frankl'
+];
+
+// ── State ────────────────────────────────────────────────────
+const KEY = 'veintiocho-state-v1';
+let state = null;
+
+function defaultState() {
+  return {
+    onboarded: false,
+    name: '',
+    startDate: null,            // ISO date when journey started
+    currentDay: 1,              // 1..28
+    completedDays: [],          // [{day, date, blessings, reflection}]
+    goals: {                    // by category
+      relationships: [],
+      career: [],
+      finances: [],
+      health: [],
+      personal: [],
+      material: []
+    },
+    tools: {
+      check: { amount: '', currency: '$', purpose: '' },
+      wishes: [],
+      rock: [],          // [{date, text}]
+      todo: [],
+      healing: { name: '', items: [] },
+      mistakes: { mistake: '', blessings: [] }
+    },
+    // current-day workspace (cleared each day)
+    workspace: {
+      day: 1,
+      blessings: [],
+      reflection: '',
+      stepsDone: []
+    }
+  };
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      state = JSON.parse(raw);
+      // backfill any missing keys
+      const def = defaultState();
+      for (const k of Object.keys(def)) if (!(k in state)) state[k] = def[k];
+      if (!state.goals) state.goals = def.goals;
+      for (const c of CATEGORIES) if (!state.goals[c.id]) state.goals[c.id] = [];
+      if (!state.tools) state.tools = def.tools;
+      for (const k of Object.keys(def.tools)) if (!state.tools[k]) state.tools[k] = def.tools[k];
+      if (!state.workspace) state.workspace = def.workspace;
+    } else {
+      state = defaultState();
+    }
+  } catch(e) { state = defaultState(); }
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+// ── Init flow ────────────────────────────────────────────────
+load();
+window.addEventListener('DOMContentLoaded', () => {
+  initSparkles();
+  if (!state.onboarded) {
+    document.getElementById('onboarding').style.display = 'grid';
+    document.getElementById('app').style.display = 'none';
+    buildOnboardingCategories();
+  } else {
+    document.getElementById('onboarding').style.display = 'none';
+    document.getElementById('app').style.display = 'grid';
+    boot();
+  }
+});
+
+// ── Onboarding ───────────────────────────────────────────────
+let onbStep = 0;
+function buildOnboardingCategories() {
+  const wrap = document.getElementById('onb-categories');
+  wrap.innerHTML = CATEGORIES.map(c => `
+    <div class="category-card">
+      <h4><span style="color:var(--gold)">${c.icon}</span> ${c.label}</h4>
+      <p>${c.hint}</p>
+      <input type="text" class="input" id="onb-${c.id}" placeholder="Ej: ${exampleFor(c.id)}" />
+    </div>
+  `).join('');
+}
+function exampleFor(id) {
+  return {
+    relationships: 'Tener una pareja amorosa',
+    career: 'Trabajar en lo que amo',
+    finances: 'Generar $5000/mes',
+    health: 'Sentirme con energía',
+    personal: 'Aprender un idioma',
+    material: 'Viajar a Japón'
+  }[id];
+}
+function onbNext() {
+  if (onbStep === 1) {
+    const n = document.getElementById('onb-name').value.trim();
+    if (!n) { toast('Tu nombre, por favor'); return; }
+    state.name = n;
+  }
+  if (onbStep === 2) {
+    for (const c of CATEGORIES) {
+      const v = document.getElementById('onb-' + c.id).value.trim();
+      if (v) state.goals[c.id] = [{ text: v, achieved: false }];
+    }
+  }
+  onbStep = Math.min(3, onbStep + 1);
+  renderOnbStep();
+}
+function onbBack() { onbStep = Math.max(0, onbStep - 1); renderOnbStep(); }
+function renderOnbStep() {
+  document.querySelectorAll('.onb-step').forEach(s => s.classList.remove('active'));
+  document.querySelector(`.onb-step[data-step="${onbStep}"]`).classList.add('active');
+  document.querySelectorAll('.onb-dot').forEach((d,i) => d.classList.toggle('active', i <= onbStep));
+}
+function finishOnboarding() {
+  state.onboarded = true;
+  state.startDate = new Date().toISOString();
+  state.currentDay = 1;
+  save();
+  document.getElementById('onboarding').style.display = 'none';
+  document.getElementById('app').style.display = 'grid';
+  boot();
+  toast('✦ Tu viaje comienza ahora');
+}
+
+// ── App boot & nav ───────────────────────────────────────────
+function boot() {
+  // calc current day from startDate (cap 28)
+  refreshCurrentDay();
+  bindNav();
+  renderDashboard();
+  renderPractice();
+  renderJourney();
+  renderGoals();
+  renderJournal();
+  renderLibrary();
+  renderSettings();
+}
+
+function refreshCurrentDay() {
+  // If user hasn't completed today's day yet, currentDay stays; once they complete,
+  // we advance. We base currentDay on completedDays.length + 1, capped.
+  state.currentDay = Math.min(28, state.completedDays.length + 1);
+  save();
+}
+
+function bindNav() {
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.addEventListener('click', () => goView(n.dataset.view));
+  });
+}
+function goView(v) {
+  document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(x => x.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  document.querySelector(`.nav-item[data-view="${v}"]`)?.classList.add('active');
+  if (v === 'dashboard') renderDashboard();
+  if (v === 'practice') renderPractice();
+  if (v === 'journey') renderJourney();
+  if (v === 'goals') renderGoals();
+  if (v === 'journal') renderJournal();
+  if (v === 'library') renderLibrary();
+  if (v === 'settings') renderSettings();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── Dashboard ────────────────────────────────────────────────
+function renderDashboard() {
+  const d = state.currentDay;
+  const p = PRACTICES[d-1];
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches';
+  document.getElementById('hero-name').textContent = state.name;
+  document.querySelector('#view-dashboard .hero-eyebrow').textContent = `${greeting}, ${state.name}`;
+  document.getElementById('hero-title').textContent = state.completedDays.length >= 28
+    ? '✓ Completaste el programa'
+    : `Día ${d}: ${p.title}`;
+  document.getElementById('hero-sub').textContent = p.intro;
+
+  document.getElementById('stat-day').textContent = d;
+  document.getElementById('stat-day-title').textContent = p.title;
+  document.getElementById('stat-streak').textContent = calcStreak();
+  document.getElementById('sb-streak').textContent = calcStreak();
+  document.getElementById('stat-blessings').textContent = countTotalBlessings();
+  document.getElementById('stat-pct').textContent = Math.round(state.completedDays.length / 28 * 100);
+
+  document.getElementById('affirm').innerHTML = AFFIRMATIONS[d % AFFIRMATIONS.length];
+
+  // focus goal
+  const allGoals = Object.entries(state.goals).flatMap(([cat,arr])=>arr.map(g=>({...g,cat})));
+  const pending = allGoals.filter(g=>!g.achieved);
+  if (pending.length) {
+    document.getElementById('focus-goal').textContent = pending[0].text;
+    document.getElementById('focus-cat').textContent = 'Categoría: ' + CATEGORIES.find(c=>c.id===pending[0].cat).label;
+  } else {
+    document.getElementById('focus-goal').textContent = 'Sin objetivos definidos';
+    document.getElementById('focus-cat').textContent = 'Andá a "Objetivos" para añadir';
+  }
+
+  const next = PRACTICES[d] || null;
+  document.getElementById('next-practice').textContent = next
+    ? `Mañana: Día ${next.num} · ${next.title}`
+    : '¡Programa completado!';
+}
+
+function calcStreak() {
+  if (!state.completedDays.length) return 0;
+  // sort by date desc
+  const sorted = [...state.completedDays].sort((a,b)=> new Date(b.date) - new Date(a.date));
+  let streak = 1;
+  let prev = new Date(sorted[0].date); prev.setHours(0,0,0,0);
+  for (let i = 1; i < sorted.length; i++) {
+    const curr = new Date(sorted[i].date); curr.setHours(0,0,0,0);
+    const diffDays = Math.round((prev - curr) / 86400000);
+    if (diffDays === 1) { streak++; prev = curr; }
+    else break;
+  }
+  // check if last completion was today or yesterday
+  const today = new Date(); today.setHours(0,0,0,0);
+  const last = new Date(sorted[0].date); last.setHours(0,0,0,0);
+  const gap = Math.round((today - last) / 86400000);
+  if (gap > 1) return 0;
+  return streak;
+}
+function countTotalBlessings() {
+  return state.completedDays.reduce((s,d) => s + (d.blessings?.length||0), 0);
+}
+
+// ── Practice view ────────────────────────────────────────────
+// activeDay is the day being VIEWED — may differ from currentDay in beta navigation
+let activeDay = null;
+function renderPractice() {
+  const d = activeDay || state.currentDay;
+  const p = PRACTICES[Math.min(28, Math.max(1, d)) - 1];
+  document.getElementById('prac-pill').textContent = `Día ${p.num} de 28${p.num !== state.currentDay ? ' · vista libre' : ''}`;
+  document.getElementById('prac-title').textContent = p.title;
+  document.getElementById('prac-intro').textContent = p.intro;
+
+  // populate day jumper
+  const jumper = document.getElementById('day-jumper');
+  if (jumper) {
+    jumper.innerHTML = PRACTICES.map(pp => {
+      const done = state.completedDays.some(c=>c.day===pp.num);
+      return `<option value="${pp.num}" ${pp.num===p.num?'selected':''}>Día ${pp.num}: ${pp.title}${done?' ✓':''}</option>`;
+    }).join('');
+  }
+
+  // personalized hook
+  let hookBody = p.hook(state.name);
+  // weave in a goal if relevant
+  const catGoals = state.goals[p.category] || [];
+  const generalGoals = Object.values(state.goals).flat();
+  const pickGoal = catGoals.find(g=>!g.achieved) || generalGoals.find(g=>!g.achieved);
+  if (pickGoal) {
+    hookBody += `<br><br><em style="color:var(--gold)">Tu objetivo activo: "${escHtml(pickGoal.text)}". Tenelo presente durante el ejercicio.</em>`;
+  }
+  document.getElementById('prac-hook-body').innerHTML = hookBody;
+
+  // science card
+  const scienceEl = document.getElementById('prac-science-body');
+  if (scienceEl) scienceEl.textContent = p.science || '';
+
+  // steps
+  const stepsHtml = p.steps.map((s, i) => {
+    const done = state.workspace.day === p.num && state.workspace.stepsDone?.includes(i);
+    return `
+      <div class="practice-step ${done?'done':''}" data-i="${i}">
+        <div class="step-num">${i+1}</div>
+        <div class="step-text">${s}</div>
+        <div class="step-check ${done?'checked':''}" onclick="toggleStep(${i})"></div>
+      </div>`;
+  }).join('');
+  document.getElementById('prac-steps').innerHTML = stepsHtml;
+
+  // workspace
+  if (state.workspace.day !== p.num) {
+    state.workspace = { day: p.num, blessings: [], reflection: '', stepsDone: [] };
+    save();
+  }
+  if (state.workspace.blessings.length === 0) {
+    for (let i = 0; i < 10; i++) state.workspace.blessings.push({ what: '', why: '' });
+  }
+  renderBlessings();
+  document.getElementById('prac-reflection').value = state.workspace.reflection || '';
+  document.getElementById('prac-reflection').oninput = e => {
+    state.workspace.reflection = e.target.value; save();
+  };
+}
+
+function jumpToDay() {
+  const d = parseInt(document.getElementById('day-jumper').value, 10);
+  if (!d) return;
+  activeDay = d;
+  renderPractice();
+  toast(`→ Día ${d}`);
+}
+
+function toggleStep(i) {
+  if (!state.workspace.stepsDone) state.workspace.stepsDone = [];
+  const idx = state.workspace.stepsDone.indexOf(i);
+  if (idx === -1) state.workspace.stepsDone.push(i);
+  else state.workspace.stepsDone.splice(idx,1);
+  save();
+  renderPractice();
+}
+
+function renderBlessings() {
+  const list = document.getElementById('blessings-list');
+  list.innerHTML = state.workspace.blessings.map((b, i) => `
+    <div class="gratitude-item">
+      <div class="gratitude-num">${i+1}</div>
+      <input class="input" placeholder="Estoy agradecido por…" value="${escAttr(b.what)}" oninput="updateBlessing(${i},'what',this.value)" />
+      <input class="input" placeholder="porque…" value="${escAttr(b.why)}" oninput="updateBlessing(${i},'why',this.value)" />
+      <button onclick="removeBlessing(${i})" title="Quitar">×</button>
+    </div>
+  `).join('');
+}
+function updateBlessing(i, field, value) {
+  state.workspace.blessings[i][field] = value;
+  save();
+}
+function addBlessing() {
+  state.workspace.blessings.push({what:'', why:''});
+  save(); renderBlessings();
+}
+function removeBlessing(i) {
+  state.workspace.blessings.splice(i,1);
+  save(); renderBlessings();
+}
+function saveProgress() {
+  save();
+  toast('✓ Guardado');
+}
+function completeDay() {
+  const d = state.workspace.day;
+  const filled = state.workspace.blessings.filter(b => b.what.trim()).length;
+  if (filled < 3) {
+    if (!confirm('Tenés menos de 3 entradas. ¿Marcar como hecho igual?')) return;
+  }
+  // record completion (replace if same day already done)
+  const existing = state.completedDays.findIndex(c => c.day === d);
+  const entry = {
+    day: d,
+    date: new Date().toISOString(),
+    title: PRACTICES[d-1].title,
+    blessings: state.workspace.blessings.filter(b => b.what.trim()),
+    reflection: state.workspace.reflection
+  };
+  if (existing >= 0) state.completedDays[existing] = entry;
+  else state.completedDays.push(entry);
+
+  // advance (only if it was the current day)
+  if (d === state.currentDay) refreshCurrentDay();
+  state.workspace = { day: state.currentDay, blessings: [], reflection: '', stepsDone: [] };
+  activeDay = null;
+  save();
+  burstSparkles();
+  toast(`✓ Día ${d} hecho · racha ${calcStreak()}`);
+  syncEntry(entry);
+  setTimeout(() => goView('dashboard'), 1200);
+}
+
+// ── Journey grid ─────────────────────────────────────────────
+function renderJourney() {
+  const grid = document.getElementById('journey-grid');
+  const doneDays = state.completedDays.map(c => c.day);
+  grid.innerHTML = PRACTICES.map(p => {
+    const done = doneDays.includes(p.num);
+    const today = p.num === state.currentDay;
+    // beta: nothing locked
+    return `<div class="day-cell ${done?'done':''} ${today?'today':''}" onclick="openPracticeDay(${p.num})">
+      <div class="d-num">${p.num}</div>
+      <div class="d-title">${p.title}</div>
+    </div>`;
+  }).join('');
+}
+
+function openPracticeDay(num) {
+  activeDay = num;
+  goView('practice');
+}
+
+// ── Goals ────────────────────────────────────────────────────
+function renderGoals() {
+  const grid = document.getElementById('goals-grid');
+  grid.innerHTML = CATEGORIES.map(c => {
+    const goals = state.goals[c.id] || [];
+    return `
+      <div class="card goal-cat-card">
+        <div class="goal-cat-head">
+          <div class="goal-cat-icon">${c.icon}</div>
+          <div>
+            <div style="font-family:var(--serif); font-size:22px">${c.label}</div>
+            <div class="small text-mute">${goals.length} objetivo${goals.length===1?'':'s'}</div>
+          </div>
+        </div>
+        <div class="goal-list">
+          ${goals.map((g,i) => `
+            <div class="goal-item ${g.achieved?'achieved':''}">
+              <input type="checkbox" ${g.achieved?'checked':''} onchange="toggleGoal('${c.id}',${i})" />
+              <div class="goal-item-text">${escHtml(g.text)}</div>
+              <button class="goal-item-del" onclick="delGoal('${c.id}',${i})">×</button>
+            </div>
+          `).join('') || '<div class="text-mute small">Aún sin objetivos en esta categoría</div>'}
+        </div>
+        <div class="goal-add">
+          <input class="input" id="add-goal-${c.id}" placeholder="Nuevo objetivo…" />
+          <button class="btn sm primary" onclick="addGoal('${c.id}')">+</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+function addGoal(cat) {
+  const inp = document.getElementById('add-goal-' + cat);
+  const v = inp.value.trim();
+  if (!v) return;
+  state.goals[cat].push({ text: v, achieved: false });
+  inp.value = '';
+  save(); renderGoals(); renderDashboard();
+  toast('✦ Objetivo añadido');
+}
+function delGoal(cat, i) {
+  state.goals[cat].splice(i,1);
+  save(); renderGoals();
+}
+function toggleGoal(cat, i) {
+  state.goals[cat][i].achieved = !state.goals[cat][i].achieved;
+  if (state.goals[cat][i].achieved) {
+    toast('✦ ¡Manifestado!');
+    burstSparkles();
+  }
+  save(); renderGoals();
+}
+
+// ── Journal ──────────────────────────────────────────────────
+function renderJournal() {
+  const list = document.getElementById('journal-list');
+  if (!state.completedDays.length) {
+    list.innerHTML = '<div class="card text-center"><p class="text-soft">Tu diario aparecerá aquí a medida que completes días.</p></div>';
+    return;
+  }
+  const sorted = [...state.completedDays].sort((a,b)=>b.day-a.day);
+  list.innerHTML = sorted.map(e => `
+    <div class="journal-entry">
+      <div class="journal-entry-head">
+        <div>
+          <div class="journal-date">Día ${e.day}: ${e.title}</div>
+          <div class="small text-mute">${new Date(e.date).toLocaleDateString('es', {weekday:'long', day:'numeric', month:'long', year:'numeric'})}</div>
+        </div>
+        <span class="pill done">✓ Completado</span>
+      </div>
+      <ul class="journal-blessings">
+        ${e.blessings.map(b => `<li><div><strong>${escHtml(b.what)}</strong>${b.why?` <span class="text-soft">— ${escHtml(b.why)}</span>`:''}</div></li>`).join('')}
+      </ul>
+      ${e.reflection ? `<div class="mt-md" style="padding-top:14px; border-top:1px solid rgba(255,255,255,0.06)"><div class="card-eyebrow">Reflexión</div><p class="text-soft mt-sm" style="font-style:italic">${escHtml(e.reflection)}</p></div>`:''}
+    </div>
+  `).join('');
+}
+function exportJournal() {
+  const data = { exported: new Date().toISOString(), journal: state.completedDays };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `28-diario-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast('↓ Diario exportado');
+}
+function printJournal() { window.print(); }
+
+// ── Tools ────────────────────────────────────────────────────
+function openTool(tool) {
+  const pane = document.getElementById('tool-pane');
+  pane.innerHTML = '';
+  if (tool === 'check') renderToolCheck(pane);
+  else if (tool === 'wishes') renderToolWishes(pane);
+  else if (tool === 'rock') renderToolRock(pane);
+  else if (tool === 'todo') renderToolTodo(pane);
+  else if (tool === 'healing') renderToolHealing(pane);
+  else if (tool === 'mistakes') renderToolMistakes(pane);
+  pane.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderToolCheck(pane) {
+  const t = state.tools.check;
+  pane.innerHTML = `
+    <div class="card mb-md">
+      <div class="card-eyebrow">Herramienta · Día 17</div>
+      <div class="card-title">Carta de intención financiera</div>
+      <p class="text-soft mt-sm">Compromiso por escrito = mayor probabilidad de acción. Definí cantidad, plazo y para qué. Tenelo visible y revisalo.</p>
+      <div class="grid cols-3 mt-md">
+        <div class="field">
+          <label class="label">Cantidad</label>
+          <input class="input" id="mc-amount" type="number" value="${escAttr(t.amount)}" placeholder="50000" />
+        </div>
+        <div class="field">
+          <label class="label">Moneda</label>
+          <select class="select" id="mc-currency">
+            ${['$','€','£','¥','CLP','MXN','ARS','USD'].map(c=>`<option ${t.currency===c?'selected':''}>${c}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label class="label">Para qué</label>
+          <input class="input" id="mc-purpose" value="${escAttr(t.purpose)}" placeholder="ej. mi casa" />
+        </div>
+      </div>
+      <button class="btn primary" onclick="saveCheck()">Generar carta</button>
+      <button class="btn" onclick="window.print()">⎙ Imprimir</button>
+    </div>
+
+    <div class="mcheck">
+      <div class="mcheck-head">
+        <div>Carta de intención</div>
+        <div>Nº ${String(Math.floor(Math.random()*900000)+100000)}</div>
+      </div>
+      <div class="mcheck-row">
+        <div class="mcheck-label">A nombre de</div>
+        <div class="mcheck-line">${escHtml(state.name || '—')}</div>
+      </div>
+      <div class="mcheck-row">
+        <div class="mcheck-label">Objetivo</div>
+        <div class="mcheck-line">${t.amount ? amountInWords(t.amount, t.currency) : '—'}</div>
+        <div class="mcheck-amount">${t.currency} ${t.amount ? Number(t.amount).toLocaleString() : '—'}</div>
+      </div>
+      <div class="mcheck-row">
+        <div class="mcheck-label">Destino</div>
+        <div class="mcheck-line">${escHtml(t.purpose || '—')}</div>
+      </div>
+      <div class="mcheck-foot">
+        <div>
+          <div class="mcheck-label">Fecha</div>
+          <div style="font-size:18px">${new Date().toLocaleDateString('es')}</div>
+        </div>
+        <div class="mcheck-sig">${escHtml(state.name || '—')}</div>
+      </div>
+    </div>
+  `;
+}
+function saveCheck() {
+  state.tools.check = {
+    amount: document.getElementById('mc-amount').value,
+    currency: document.getElementById('mc-currency').value,
+    purpose: document.getElementById('mc-purpose').value
+  };
+  save();
+  openTool('check');
+  toast('✦ Cheque guardado');
+}
+function amountInWords(n, c) {
+  const num = Number(n);
+  if (isNaN(num)) return '—';
+  if (num >= 1e6) return `${(num/1e6).toFixed(1)} millones ${c}`;
+  if (num >= 1000) return `${(num/1000).toFixed(1)} mil ${c}`;
+  return `${num} ${c}`;
+}
+
+function renderToolWishes(pane) {
+  pane.innerHTML = `
+    <div class="card mb-md">
+      <div class="card-eyebrow">Herramienta · Días 13, 20, 22</div>
+      <div class="card-title">Top 10 objetivos</div>
+      <p class="text-soft mt-sm">Tus diez objetivos prioritarios escritos con detalle (en presente, concretos). Releelos cada día — los puntos son contador de lecturas, no magia.</p>
+      <div id="wish-list" class="mt-md"></div>
+      <div class="goal-add mt-md">
+        <input class="input" id="add-wish" placeholder="Un objetivo concreto…" onkeydown="if(event.key==='Enter')addWish()" />
+        <button class="btn sm primary" onclick="addWish()">+ Añadir</button>
+      </div>
+    </div>
+  `;
+  renderWishList();
+}
+function renderWishList() {
+  const c = document.getElementById('wish-list');
+  if (!c) return;
+  if (!state.tools.wishes.length) {
+    c.innerHTML = '<div class="text-mute small">Aún sin deseos. Añade el primero abajo.</div>';
+    return;
+  }
+  c.innerHTML = state.tools.wishes.map((w,i) => `
+    <div class="wish-row">
+      <div class="wish-num">${i+1}</div>
+      <div class="wish-text">${escHtml(w.text)}</div>
+      <div class="wish-progress">
+        ${[0,1,2,3,4].map(j => `<div class="wish-dot ${j < w.reads ? 'filled':''}" onclick="readWish(${i},${j})"></div>`).join('')}
+      </div>
+      <button class="goal-item-del" onclick="delWish(${i})">×</button>
+    </div>
+  `).join('');
+}
+function addWish() {
+  const i = document.getElementById('add-wish');
+  if (!i.value.trim()) return;
+  if (state.tools.wishes.length >= 10) { toast('Ya tenés 10 objetivos'); return; }
+  state.tools.wishes.push({ text: i.value.trim(), reads: 0 });
+  i.value = '';
+  save(); renderWishList();
+}
+function readWish(i, j) {
+  state.tools.wishes[i].reads = (j+1) === state.tools.wishes[i].reads ? j : j+1;
+  save(); renderWishList();
+}
+function delWish(i) {
+  state.tools.wishes.splice(i,1);
+  save(); renderWishList();
+}
+
+function renderToolRock(pane) {
+  pane.innerHTML = `
+    <div class="card mb-md">
+      <div class="card-eyebrow">Herramienta · Día 2 en adelante</div>
+      <div class="card-title">Anclaje nocturno</div>
+      <p class="text-soft mt-sm">Antes de dormir, anotá lo mejor del día. Práctica clásica de Seligman ("three good things") — efectos medibles sobre sueño y estado de ánimo.</p>
+      <div class="field mt-md">
+        <label class="label">¿Qué fue lo mejor de hoy?</label>
+        <textarea id="rock-input" class="textarea" placeholder="Una conversación, un avance, una pausa, una llamada inesperada…"></textarea>
+      </div>
+      <button class="btn primary" onclick="saveRock()">Guardar</button>
+    </div>
+    <div id="rock-history"></div>
+  `;
+  renderRockHistory();
+}
+function saveRock() {
+  const v = document.getElementById('rock-input').value.trim();
+  if (!v) { toast('Escribí algo'); return; }
+  state.tools.rock.unshift({ date: new Date().toISOString(), text: v });
+  save();
+  document.getElementById('rock-input').value = '';
+  renderRockHistory();
+  toast('✓ Anclado');
+}
+function renderRockHistory() {
+  const c = document.getElementById('rock-history');
+  if (!c) return;
+  if (!state.tools.rock.length) { c.innerHTML = ''; return; }
+  c.innerHTML = '<div class="card-eyebrow mb-sm">Historial</div>' + state.tools.rock.slice(0,30).map(r => `
+    <div class="card mb-sm" style="padding:14px 18px">
+      <div class="small text-mute">${new Date(r.date).toLocaleString('es', {weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})}</div>
+      <div class="mt-sm">${escHtml(r.text)}</div>
+    </div>
+  `).join('');
+}
+
+function renderToolTodo(pane) {
+  pane.innerHTML = `
+    <div class="card mb-md">
+      <div class="card-eyebrow">Herramienta · Día 18</div>
+      <div class="card-title">Lista de tareas con reencuadre</div>
+      <p class="text-soft mt-sm">Anotá pendientes — el reencuadre como "ya resuelto" baja la ansiedad anticipatoria (efecto Zeigarnik, Baumeister 2011).</p>
+      <div class="goal-add mt-md">
+        <input class="input" id="add-todo" placeholder="Una tarea pendiente…" onkeydown="if(event.key==='Enter')addTodo()" />
+        <button class="btn sm primary" onclick="addTodo()">+ Añadir</button>
+      </div>
+      <div id="todo-list" class="mt-md"></div>
+    </div>
+  `;
+  renderTodoList();
+}
+function renderTodoList() {
+  const c = document.getElementById('todo-list');
+  if (!c) return;
+  if (!state.tools.todo.length) { c.innerHTML = '<div class="text-mute small">Sin tareas aún.</div>'; return; }
+  c.innerHTML = state.tools.todo.map((t,i) => `
+    <div class="goal-item ${t.done?'achieved':''}">
+      <input type="checkbox" ${t.done?'checked':''} onchange="toggleTodo(${i})" />
+      <div class="goal-item-text">${t.done?'':'<em style="color:var(--gold)">Resuelto: </em>'}${escHtml(t.text)}${t.done?' ✓':''}</div>
+      <button class="goal-item-del" onclick="delTodo(${i})">×</button>
+    </div>
+  `).join('');
+}
+function addTodo() {
+  const i = document.getElementById('add-todo');
+  if (!i.value.trim()) return;
+  state.tools.todo.push({ text: i.value.trim(), done: false });
+  i.value = ''; save(); renderTodoList();
+}
+function toggleTodo(i) {
+  state.tools.todo[i].done = !state.tools.todo[i].done;
+  if (state.tools.todo[i].done) toast('✓ Hecho');
+  save(); renderTodoList();
+}
+function delTodo(i) { state.tools.todo.splice(i,1); save(); renderTodoList(); }
+
+function renderToolHealing(pane) {
+  const h = state.tools.healing;
+  pane.innerHTML = `
+    <div class="card mb-md">
+      <div class="card-eyebrow">Herramienta · Día 15</div>
+      <div class="card-title">Reencuadre vincular</div>
+      <p class="text-soft mt-sm">Una relación complicada. 10 cosas que sí valorás. No es perdonar — es completar el cuadro antes de decidir (Gottman, ratio 5:1).</p>
+      <div class="field mt-md">
+        <label class="label">Persona</label>
+        <input class="input" id="heal-name" value="${escAttr(h.name)}" placeholder="Nombre" oninput="state.tools.healing.name=this.value; save()" />
+      </div>
+      <div id="heal-list" class="mt-md"></div>
+      <button class="btn sm primary mt-md" onclick="addHealItem()">+ Añadir item</button>
+    </div>
+  `;
+  renderHealList();
+}
+function renderHealList() {
+  const c = document.getElementById('heal-list');
+  if (!c) return;
+  const items = state.tools.healing.items;
+  c.innerHTML = items.map((it,i)=>`
+    <div class="gratitude-item" style="grid-template-columns:28px 1fr auto">
+      <div class="gratitude-num">${i+1}</div>
+      <input class="input" value="${escAttr(it)}" oninput="state.tools.healing.items[${i}]=this.value; save()" placeholder="Algo que sí valorás…" />
+      <button onclick="state.tools.healing.items.splice(${i},1); save(); renderHealList()">×</button>
+    </div>
+  `).join('') || '<div class="text-mute small">Aún sin items.</div>';
+}
+function addHealItem() {
+  if (state.tools.healing.items.length >= 10) return toast('Ya tenés 10');
+  state.tools.healing.items.push('');
+  save(); renderHealList();
+}
+
+function renderToolMistakes(pane) {
+  const m = state.tools.mistakes;
+  pane.innerHTML = `
+    <div class="card mb-md">
+      <div class="card-eyebrow">Herramienta · Día 26</div>
+      <div class="card-title">Reencuadre de errores</div>
+      <p class="text-soft mt-sm">Un error que pesa. 10 cosas que sí ganaste por él. Carol Dweck (growth mindset): el error procesado deja de pesar y se vuelve información.</p>
+      <div class="field mt-md">
+        <label class="label">El error</label>
+        <textarea class="textarea" id="mst-mistake" oninput="state.tools.mistakes.mistake=this.value; save()" placeholder="Describilo brevemente…">${escHtml(m.mistake)}</textarea>
+      </div>
+      <div id="mst-list"></div>
+      <button class="btn sm primary mt-md" onclick="addMistBlessing()">+ Añadir aprendizaje</button>
+    </div>
+  `;
+  renderMistList();
+}
+function renderMistList() {
+  const c = document.getElementById('mst-list');
+  if (!c) return;
+  const items = state.tools.mistakes.blessings;
+  c.innerHTML = items.map((it,i)=>`
+    <div class="gratitude-item" style="grid-template-columns:28px 1fr auto">
+      <div class="gratitude-num">${i+1}</div>
+      <input class="input" value="${escAttr(it)}" oninput="state.tools.mistakes.blessings[${i}]=this.value; save()" placeholder="Lo que aprendí / gané / evité…" />
+      <button onclick="state.tools.mistakes.blessings.splice(${i},1); save(); renderMistList()">×</button>
+    </div>
+  `).join('') || '<div class="text-mute small">Aún sin items.</div>';
+}
+function addMistBlessing() {
+  if (state.tools.mistakes.blessings.length >= 10) return toast('Ya tenés 10');
+  state.tools.mistakes.blessings.push('');
+  save(); renderMistList();
+}
+
+// Library
+function renderLibrary() {
+  const list = document.getElementById('library-list');
+  list.innerHTML = PRACTICES.map(p => `
+    <div class="lib-day" id="lib-${p.num}" onclick="toggleLib(${p.num})">
+      <div class="lib-day-head">
+        <div class="lib-day-num">${p.num}</div>
+        <div class="lib-day-title">${p.title}</div>
+        <span class="pill ${state.completedDays.find(c=>c.day===p.num)?'done':'muted'}">${state.completedDays.find(c=>c.day===p.num)?'✓ Hecho':p.intro.length>40?p.intro.slice(0,40)+'…':p.intro}</span>
+      </div>
+      <div class="lib-day-body">
+        <p style="margin-bottom:14px"><em>${escHtml(p.intro)}</em></p>
+        ${p.science ? `<div style="padding:12px 14px; background:rgba(200,154,106,0.06); border-left:2px solid var(--gold); border-radius:6px; margin-bottom:14px; font-size:13.5px; line-height:1.6"><strong style="color:var(--gold); font-size:11px; letter-spacing:1.5px; text-transform:uppercase">Estudio</strong><br>${escHtml(p.science)}</div>` : ''}
+        <strong style="color:var(--ink); font-size:13px; letter-spacing:1px; text-transform:uppercase">Pasos</strong>
+        <ol style="padding-left:18px; line-height:1.7; margin-top:8px">
+          ${p.steps.map(s=>`<li style="margin-bottom:8px">${escHtml(s)}</li>`).join('')}
+        </ol>
+        <div class="flex gap-sm mt-md" onclick="event.stopPropagation()">
+          <button class="btn primary sm" onclick="openPracticeDay(${p.num})">Practicar este día →</button>
+          ${p.num === state.currentDay ? '<span class="pill gold">Día actual</span>' : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+function toggleLib(num) { document.getElementById('lib-' + num).classList.toggle('open'); }
+function openLib(num) {
+  goView('library');
+  setTimeout(() => {
+    document.getElementById('lib-' + num)?.classList.add('open');
+    document.getElementById('lib-' + num)?.scrollIntoView({behavior:'smooth', block:'center'});
+  }, 200);
+}
+
+
+// Google Sheets sync
+function updateSyncStatus() {
+  const el = document.getElementById('sync-status');
+  if (!el) return;
+  if (!state.syncEndpoint) {
+    el.innerHTML = 'Estado: <span style="color:var(--ink-mute)">sin configurar</span>';
+  } else if (state.syncLastOk) {
+    const ago = Math.round((Date.now() - new Date(state.syncLastOk).getTime())/60000);
+    el.innerHTML = 'Estado: <span style="color:#7cde9c">conectado</span> · última sync hace ' + ago + ' min';
+  } else {
+    el.innerHTML = 'Estado: <span style="color:var(--gold)">endpoint guardado, sin probar</span>';
+  }
+}
+function saveSync() {
+  state.syncEndpoint = document.getElementById('sync-endpoint').value.trim();
+  save(); updateSyncStatus(); toast('OK Endpoint guardado');
+}
+async function testSync() {
+  if (!state.syncEndpoint) return toast('Pega un endpoint primero');
+  toast('Probando...');
+  try {
+    const r = await fetch(state.syncEndpoint + '?action=ping&user=' + encodeURIComponent(state.name || 'user'), { method: 'GET', redirect: 'follow' });
+    const txt = await r.text();
+    if (txt.includes('pong') || txt.includes('ok')) {
+      state.syncLastOk = new Date().toISOString();
+      save(); updateSyncStatus();
+      toast('OK Conexion');
+    } else { toast('Respuesta inesperada'); }
+  } catch (e) { toast('Error: ' + e.message); }
+}
+async function syncEntry(entry) {
+  if (!state.syncEndpoint) return;
+  try {
+    const body = new URLSearchParams({
+      action: 'add', user: state.name || 'user',
+      day: entry.day, title: entry.title, date: entry.date,
+      blessings: JSON.stringify(entry.blessings || []),
+      reflection: entry.reflection || ''
+    });
+    const r = await fetch(state.syncEndpoint, { method: 'POST', body });
+    if (r.ok) { state.syncLastOk = new Date().toISOString(); save(); }
+  } catch (e) {}
+}
+async function pushAll() {
+  if (!state.syncEndpoint) return toast('Pega un endpoint primero');
+  if (!state.completedDays.length) return toast('Nada que sincronizar');
+  toast('Subiendo ' + state.completedDays.length + ' entradas...');
+  let ok = 0;
+  for (const e of state.completedDays) {
+    try {
+      const body = new URLSearchParams({
+        action: 'add', user: state.name || 'user',
+        day: e.day, title: e.title, date: e.date,
+        blessings: JSON.stringify(e.blessings || []),
+        reflection: e.reflection || ''
+      });
+      const r = await fetch(state.syncEndpoint, { method: 'POST', body });
+      if (r.ok) ok++;
+    } catch (err) {}
+  }
+  state.syncLastOk = new Date().toISOString();
+  save(); updateSyncStatus();
+  toast('OK ' + ok + '/' + state.completedDays.length + ' sincronizadas');
+}
+
+// Settings
+function renderSettings() {
+  document.getElementById('set-name').value = state.name;
+  document.getElementById('set-start').textContent = state.startDate
+    ? new Date(state.startDate).toLocaleDateString('es', {weekday:'long', day:'numeric', month:'long', year:'numeric'})
+    : '—';
+  document.getElementById('set-day').textContent = state.currentDay;
+  document.getElementById('set-done').textContent = state.completedDays.length;
+  const ep = document.getElementById('sync-endpoint');
+  if (ep) ep.value = state.syncEndpoint || '';
+  updateSyncStatus();
+}
+function saveName() {
+  state.name = document.getElementById('set-name').value.trim();
+  save(); toast('✓ Guardado'); renderDashboard();
+}
+function exportAll() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `28-respaldo-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast('↓ Respaldo descargado');
+}
+function resetJourney() {
+  if (!confirm('¿Reiniciar el programa? Se borra el progreso (no los objetivos ni el nombre).')) return;
+  state.completedDays = [];
+  state.currentDay = 1;
+  state.startDate = new Date().toISOString();
+  state.workspace = { day: 1, blessings: [], reflection: '', stepsDone: [] };
+  activeDay = null;
+  save(); boot();
+  toast('↺ Programa reiniciado');
+}
+
+function openModal(html) {
+  document.getElementById('modal').innerHTML = html;
+  document.getElementById('modal-back').classList.add('show');
+}
+function closeModal(e) {
+  if (e && e.target.id !== 'modal-back') return;
+  document.getElementById('modal-back').classList.remove('show');
+}
+function toast(msg) {
+  const wrap = document.getElementById('toast-wrap');
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+function initSparkles() {
+  const wrap = document.getElementById('sparkles');
+  for (let i = 0; i < 18; i++) spawnSparkle(wrap);
+}
+function spawnSparkle(wrap) {
+  const s = document.createElement('div');
+  s.className = 'sparkle';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.animationDuration = (16 + Math.random() * 20) + 's';
+  s.style.animationDelay = (Math.random() * -40) + 's';
+  wrap.appendChild(s);
+}
+function burstSparkles() {
+  const wrap = document.getElementById('sparkles');
+  for (let i = 0; i < 15; i++) setTimeout(() => spawnSparkle(wrap), i * 50);
+}
+function escHtml(s) { return (s||'').toString().replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function escAttr(s) { return escHtml(s); }
+
+window.onbNext = onbNext;
+window.onbBack = onbBack;
+window.finishOnboarding = finishOnboarding;
+window.goView = goView;
+window.toggleStep = toggleStep;
+window.updateBlessing = updateBlessing;
+window.addBlessing = addBlessing;
+window.removeBlessing = removeBlessing;
+window.saveProgress = saveProgress;
+window.completeDay = completeDay;
+window.addGoal = addGoal;
+window.delGoal = delGoal;
+window.toggleGoal = toggleGoal;
+window.exportJournal = exportJournal;
+window.printJournal = printJournal;
+window.openTool = openTool;
+window.saveCheck = saveCheck;
+window.addWish = addWish;
+window.readWish = readWish;
+window.delWish = delWish;
+window.saveRock = saveRock;
+window.addTodo = addTodo;
+window.toggleTodo = toggleTodo;
+window.delTodo = delTodo;
+window.addHealItem = addHealItem;
+window.addMistBlessing = addMistBlessing;
+window.toggleLib = toggleLib;
+window.openLib = openLib;
+window.openPracticeDay = openPracticeDay;
+window.jumpToDay = jumpToDay;
+window.saveName = saveName;
+window.exportAll = exportAll;
+window.resetJourney = resetJourney;
+window.closeModal = closeModal;
+window.renderHealList = renderHealList;
+window.renderMistList = renderMistList;
+window.saveSync = saveSync;
+window.testSync = testSync;
+window.pushAll = pushAll;
+
+</script>
+</body>
+</html>
